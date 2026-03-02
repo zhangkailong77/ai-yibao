@@ -218,7 +218,7 @@ export default function App() {
         </nav>
 
         {/* Floating Right Scroll Spy Menu */}
-        <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 bg-white/20 backdrop-blur-lg border border-white/30 p-6 rounded-2xl shadow-2xl">
+        <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 bg-white/60 backdrop-blur-lg border border-white/30 p-6 rounded-2xl shadow-2xl">
           {navItems.map((item) => (
             <div
               key={item.id}
@@ -872,14 +872,14 @@ export default function App() {
                   <h4 className="text-white font-bold mb-4 text-sm tracking-widest uppercase">交流群 (QQ)</h4>
                   <div className="grid grid-cols-2 gap-4 text-slate-400 text-sm">
                     {[
-                      { id: 1, num: '1079047118', img: '/qr1.png' },
-                      { id: 2, num: '685243361', img: '/qr2.png' },
-                      { id: 3, num: '1076855558', img: '/qr3.png' },
-                      { id: 4, num: '1077488884', img: '/qr4.png' },
-                      { id: 5, num: '1015965562', img: '/qr5.png' },
-                      { id: 6, num: '1076824434', img: '/qr6.png' },
-                      { id: 7, num: '1077599970', img: '/qr7.png' },
-                      { id: 8, num: '1079271341', img: '/qr8.png' },
+                      { id: 1, num: '1079047118', img: '/qr11.png' },
+                      { id: 2, num: '685243361', img: '/qr22.png' },
+                      { id: 3, num: '1076855558', img: '/qr33.png' },
+                      { id: 4, num: '1077488884', img: '/qr44.png' },
+                      { id: 5, num: '1015965562', img: '/qr55.png' },
+                      { id: 6, num: '1076824434', img: '/qr66.png' },
+                      { id: 7, num: '1077599970', img: '/qr77.png' },
+                      { id: 8, num: '1079271341', img: '/qr88.png' },
                     ].map((group) => (
                       <div key={group.id} className="relative group cursor-pointer inline-flex items-center gap-2 hover:text-blue-400 transition-colors">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-500/50 group-hover:bg-blue-400"></span>
