@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Globe, ChevronRight, ChevronLeft, Building2, Calendar, Mail, Heart, ArrowUp, ArrowRight, Rocket, Target, Trophy, Medal, Star, Crown, Award } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Search, Globe, ChevronRight, ChevronLeft, Building2, Calendar, MapPin, Mail, Heart, ArrowUp, ArrowRight, Rocket, Target, Trophy, Medal, Star, Crown, Award } from 'lucide-react';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'motion/react';
 
 const timelineNodes = [
@@ -11,7 +12,7 @@ const timelineNodes = [
   { date: '2026.12', month: 12, title: '全球总决赛', desc: '巅峰对决，颁发百万大奖，对接顶级投资机构。' },
 ];
 
-const TimelineNode = ({ node, index, activeIndex }: { node: any, index: number, activeIndex: number }) => {
+const TimelineNode = ({ node, index, activeIndex }: { node: any, index: number, activeIndex: number, key?: any }) => {
   const isActive = index === activeIndex;
   const isPeak = index % 2 === 0;
   const [count, setCount] = useState(node.month);
@@ -72,18 +73,19 @@ const TimelineNode = ({ node, index, activeIndex }: { node: any, index: number, 
   );
 };
 
-const TRACKS_DATA = [
-  { id: '01', title: '基于CT的肺癌检测', subtitle: '胸部CT', desc: '本赛道以胸部 CT 影像为数据基础，围绕某一明确的肺部相关疾病案例，开展疾病相关影像异常的识别与分析任务。', image: '/设计/基于CT的肺癌检测/Gemini_Generated_Image_bgp30obgp30obgp3.png', icon: '🫁' },
-  { id: '02', title: '基于胸部X光的多种疾病智能检测', subtitle: '胸部X光', desc: '本赛道以胸部 X 光影像为数据基础，围绕胸部多种常见疾病案例，开展多目标影像异常的检测与分类任务。', image: '/设计/基于胸部X光的多种疾病智能检测/Gemini_Generated_Image_fabluyfabluyfabl.png', icon: '🩻' },
-  { id: '03', title: '基于CTA的颅内动脉瘤精准检测', subtitle: '头颈部CTA', desc: '本赛道以头颈部 CTA 影像为数据基础，围绕某一明确的颅内血管疾病案例，开展影像异常识别、定位及分析任务。', image: '/设计/基于CTA的颅内动脉瘤精准检测/Gemini_Generated_Image_bepojrbepojrbepo (1).png', icon: '🧠' },
-  { id: '04', title: '基于CT的肾癌智能检测', subtitle: '腹部CT', desc: '本赛道以腹部 CT 影像为数据基础，围绕某一明确的肾脏相关疾病案例，开展疾病相关影像异常的检测与定性分析任务。', image: '/设计/基于CT的肾癌智能检测/Gemini_Generated_Image_ballc7ballc7ball.png', icon: '🩸' },
-  { id: '05', title: '基于MRI的脑胶质瘤识别检测', subtitle: '脑部MRI', desc: '本赛道以脑部 MRI 影像为数据基础，围绕某一明确的脑部肿瘤案例，开展结构性影像异常的识别、分割与分析任务。', image: '/设计/基于MRI的脑胶质瘤识别检测/Gemini_Generated_Image_x44xb6x44xb6x44x.png', icon: '🧬' },
-  { id: '06', title: '基于乳腺钼靶的乳腺癌智能检测', subtitle: '乳腺钼靶', desc: '本赛道以乳腺钼靶影像为数据基础，围绕某一明确的乳腺相关疾病案例，开展影像异常识别与分类任务。', image: '/设计/基于乳腺钼靶的乳腺癌智能检测/白色线框版.png', icon: '👩‍⚕️' },
-  { id: '07', title: '基于MRI的前列腺病变智能检测', subtitle: '前列腺MRI', desc: '本赛道以前列腺 MRI 影像为数据基础，围绕某一明确的前列腺相关疾病案例，开展病变区域影像异常的识别与分析任务。', image: '/设计/基于MRI的前列腺病变智能检测/Gemini_Generated_Image_okw3ekokw3ekokw3.png', icon: '👨‍⚕️' },
-  { id: '08', title: '基于超声的甲状腺癌智能检测', subtitle: '甲状腺超声', desc: '本赛道以甲状腺超声影像为数据基础，围绕某一明确的甲状腺相关疾病案例，开展影像特征异常的识别与诊断分析任务。', image: '/设计/基于超声的甲状腺癌智能检测/Gemini_Generated_Image_ce7v37ce7v37ce7v.png', icon: '🔬' }
+const getTracksData = (t: any) => [
+  { id: '01', title: t('tracks.track01.title'), subtitle: t('tracks.track01.subtitle'), desc: t('tracks.track01.desc'), image: '/设计/基于CT的肺癌检测/Gemini_Generated_Image_bgp30obgp30obgp3.png', icon: '🫁' },
+  { id: '02', title: t('tracks.track02.title'), subtitle: t('tracks.track02.subtitle'), desc: t('tracks.track02.desc'), image: '/设计/基于胸部X光的多种疾病智能检测/Gemini_Generated_Image_fabluyfabluyfabl.png', icon: '🩻' },
+  { id: '03', title: t('tracks.track03.title'), subtitle: t('tracks.track03.subtitle'), desc: t('tracks.track03.desc'), image: '/设计/基于CTA的颅内动脉瘤精准检测/Gemini_Generated_Image_bepojrbepojrbepo (1).png', icon: '🧠' },
+  { id: '04', title: t('tracks.track04.title'), subtitle: t('tracks.track04.subtitle'), desc: t('tracks.track04.desc'), image: '/设计/基于CT的肾癌智能检测/Gemini_Generated_Image_ballc7ballc7ball.png', icon: '🩸' },
+  { id: '05', title: t('tracks.track05.title'), subtitle: t('tracks.track05.subtitle'), desc: t('tracks.track05.desc'), image: '/设计/基于MRI的脑胶质瘤识别检测/Gemini_Generated_Image_x44xb6x44xb6x44x.png', icon: '🧬' },
+  { id: '06', title: t('tracks.track06.title'), subtitle: t('tracks.track06.subtitle'), desc: t('tracks.track06.desc'), image: '/设计/基于乳腺钼靶的乳腺癌智能检测/白色线框版.png', icon: '👩‍⚕️' },
+  { id: '07', title: t('tracks.track07.title'), subtitle: t('tracks.track07.subtitle'), desc: t('tracks.track07.desc'), image: '/设计/基于MRI的前列腺病变智能检测/Gemini_Generated_Image_okw3ekokw3ekokw3.png', icon: '👨‍⚕️' },
+  { id: '08', title: t('tracks.track08.title'), subtitle: t('tracks.track08.subtitle'), desc: t('tracks.track08.desc'), image: '/设计/基于超声的甲状腺癌智能检测/Gemini_Generated_Image_ce7v37ce7v37ce7v.png', icon: '🔬' }
 ];
 
 export default function App() {
+  const { t, i18n } = useTranslation();
   const [activeSection, setActiveSection] = useState('hero');
   const [hoveredTrack, setHoveredTrack] = useState<string | null>(null);
 
@@ -101,12 +103,12 @@ export default function App() {
   const [advisorScrollIndex, setAdvisorScrollIndex] = useState(0);
 
   const ADVISORS_DATA = [
-    { name: '专家1', title: '呼吸病学专家', desc: '中国工程院院士，著名呼吸病学专家。在SARS和新冠肺炎疫情防控中作出杰出贡献。', img: '/专家1.png', heightClass: 'h-[85%]', mtClass: 'mt-auto', pattern: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
-    { name: '专家2', title: '感染病学专家', desc: '国家传染病医学中心主任，复旦大学附属华山医院感染科主任。长期从事感染病与肝病专业的临床研究。', img: '/专家2.png', heightClass: 'h-[90%]', mtClass: '-mt-8', pattern: 'repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
-    { name: '专家3', title: '传染病学专家', desc: '中国工程院院士，传染病诊治国家重点实验室主任。在人工肝及微生态学领域取得重大突破。', img: '/专家3.png', heightClass: 'h-[85%]', mtClass: 'mt-auto', pattern: 'repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
-    { name: '专家4', title: '生物安全专家', desc: '中国工程院院士，军事科学院军事医学研究院生物工程研究所所长。致力于高致病性病原微生物新型疫苗和治疗药物研究。', img: '/专家4.png', heightClass: 'h-[90%]', mtClass: '-mt-8', pattern: 'repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
-    { name: '专家5', title: '呼吸病学专家', desc: '中国工程院副院长，中国医学科学院北京协和医学院院校长。', img: '/专家5.png', heightClass: 'h-[85%]', mtClass: 'mt-auto', pattern: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
-    { name: '专家6', title: '病原微生物专家', desc: '中国科学院院士，中国疾病预防控制中心原主任。', img: '/专家5.png', heightClass: 'h-[90%]', mtClass: '-mt-8', pattern: 'repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
+    { name: t('advisors.expert1.name'), title: t('advisors.advisor1'), desc: t('advisors.expert1.desc'), img: '/专家1.png', heightClass: 'h-[85%]', mtClass: 'mt-auto', pattern: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
+    { name: t('advisors.expert2.name'), title: t('advisors.advisor2'), desc: t('advisors.expert2.desc'), img: '/专家2.png', heightClass: 'h-[90%]', mtClass: '-mt-8', pattern: 'repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
+    { name: t('advisors.expert3.name'), title: t('advisors.advisor3'), desc: t('advisors.expert3.desc'), img: '/专家3.png', heightClass: 'h-[85%]', mtClass: 'mt-auto', pattern: 'repeating-linear-gradient(0deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
+    { name: t('advisors.expert4.name'), title: t('advisors.advisor4'), desc: t('advisors.expert4.desc'), img: '/专家4.png', heightClass: 'h-[90%]', mtClass: '-mt-8', pattern: 'repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
+    { name: t('advisors.expert5.name'), title: t('advisors.advisor1'), desc: t('advisors.expert5.desc'), img: '/专家5.png', heightClass: 'h-[85%]', mtClass: 'mt-auto', pattern: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
+    { name: t('advisors.expert6.name'), title: t('advisors.advisor2'), desc: t('advisors.expert6.desc'), img: '/专家5.png', heightClass: 'h-[90%]', mtClass: '-mt-8', pattern: 'repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.6) 10px, rgba(255,255,255,0.6) 20px)' },
   ];
 
   const handleAdvisorPrev = () => {
@@ -163,16 +165,21 @@ export default function App() {
   };
 
   const navItems = [
-    { id: 'hero', label: '首页' },
-    { id: 'announcement', label: '赛事公告' },
-    { id: 'highlights', label: '赛事亮点' },
-    { id: 'tracks', label: '赛道设置' },
-    { id: 'timeline', label: '执行节点' },
-    { id: 'news', label: '赛事动态' },
-    { id: 'advisors', label: '赛事顾问' },
-    { id: 'awards', label: '奖项设置' },
-    { id: 'organization', label: '组织机构' },
+    { id: 'announcement', label: t('nav.announcement') },
+    { id: 'highlights', label: t('nav.highlights') },
+    { id: 'tracks', label: t('nav.tracks') },
+    { id: 'timeline', label: t('nav.timeline') },
+    { id: 'news', label: t('nav.news') },
+    { id: 'advisors', label: t('nav.advisors') },
+    { id: 'awards', label: t('nav.awards') },
+    { id: 'organization', label: t('nav.organization') },
   ];
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(i18n.language === 'zh' ? 'en' : 'zh');
+  };
+
+  const TRACKS_DATA = getTracksData(t);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-blue-500 selection:text-white relative">
@@ -187,17 +194,18 @@ export default function App() {
         {/* Navbar - Fixed and Glassmorphism */}
         <nav className="fixed top-0 w-full z-50 border-b border-white/20 bg-slate-900/30 backdrop-blur-sm shadow-sm transition-all duration-300">
           <div className="max-w-[1600px] mx-auto px-8 h-20 flex items-center justify-between">
-            <div className="flex items-center gap-4 cursor-pointer" onClick={() => scrollToSection('hero')}>
-              <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollToSection('hero')}>
-                <img
-                  src="/logo.png"
-                  alt="全国医保影像AI识图大赛"
-                  className="h-25 w-auto"
-                />
-                <span className="text-2xl font-bold text-white tracking-wider">
-                  全国医保影像AI识图大赛
-                </span>
-              </div>
+            <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollToSection('hero')}>
+              <img
+                src="/logo.png"
+                alt={t('nav.home')}
+                className="h-16 w-auto"
+              />
+              <span className={`font-bold text-white tracking-wider transition-all duration-300 ${i18n.language === 'en'
+                ? 'text-xs md:text-sm lg:text-base max-w-[300px] md:max-w-[450px]'
+                : 'text-lg md:text-xl'
+                }`}>
+                {t('nav.home')}
+              </span>
             </div>
             <div className="hidden lg:flex space-x-12 text-white/90 font-medium text-sm tracking-wide">
               {navItems.map((item) => (
@@ -212,7 +220,10 @@ export default function App() {
             </div>
             <div className="flex items-center space-x-6 text-white">
               <Search className="w-5 h-5 cursor-pointer hover:text-blue-300 transition" />
-              <Globe className="w-5 h-5 cursor-pointer hover:text-blue-300 transition" />
+              <div className="flex items-center gap-1 cursor-pointer hover:text-blue-300 transition" onClick={toggleLanguage}>
+                <Globe className="w-5 h-5" />
+                <span className="text-xs font-bold">{i18n.language === 'zh' ? 'EN' : '中'}</span>
+              </div>
             </div>
           </div>
         </nav>
@@ -272,23 +283,24 @@ export default function App() {
 
           <div className="relative z-10 max-w-[1600px] mx-auto px-16 w-full pt-20">
             <h1 className="text-6xl md:text-8xl font-bold text-white mb-0 leading-[1.1] tracking-tight drop-shadow-lg">
-              <span className="text-blue-400">慧眼识图</span><span className="text-white"></span><span className="text-white">影领未来</span>
+              <span className="text-blue-400">{t('hero.title1')}</span><span className="text-white"></span><span className="text-white">{t('hero.title2')}</span>
             </h1>
             <div className="mb-30">
               <p className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-widest uppercase drop-shadow-md">
-                Medical Imaging Intelligence
+                {t('hero.subtitle')}
               </p>
 
               {/* 下划线 */}
               <div className="w-132 h-0.5 bg-white/40 rounded-full"></div>
             </div>
-            <p className="text-4xl text-blue-200 mb-4 font-bold tracking-wider">全国医保影像AI识图大赛</p>
+            <p className={`text-blue-200 mb-4 font-bold tracking-wider leading-tight ${i18n.language === 'en' ? 'text-2xl md:text-3xl' : 'text-4xl'
+              }`}>{t('nav.home')}</p>
             <p className="text-xl text-white/90 mb-12 max-w-2xl drop-shadow-md font-medium">
-              贯彻“人工智能+”行动，释放医保数据要素价值。聚焦真实世界临床场景，培育医保 AI 技术生态，助力健康中国建设。
+              {t('hero.description')}
             </p>
             <div className="flex space-x-4 text-white">
               <button className="px-16 py-4 bg-gradient-to-r from-[#2F76FF] to-[#45B1FF] hover:from-[#1E65FF] hover:to-[#34A0FF] text-white text-xl font-medium tracking-[0.3em] rounded-full shadow-lg hover:shadow-blue-500/50 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
-                参赛报名
+                {t('hero.btnRegister')}
               </button>
             </div>
           </div>
@@ -297,12 +309,12 @@ export default function App() {
         {/* Announcements (Split) */}
         <section id="announcement" className="max-w-[1600px] mx-auto -mt-32 relative z-20 px-8 scroll-mt-24">
           <div className="flex flex-col md:flex-row shadow-2xl rounded-3xl overflow-hidden border border-white/20 backdrop-blur-xl bg-white/40">
-            <div className="w-full md:w-1/3 bg-gradient-to-br from-[#2F76FF]/80 to-[#45B1FF]/80 p-16 flex flex-col justify-center border-r border-white/20">
-              <h3 className="text-blue-100 font-bold tracking-widest mb-6 text-sm uppercase">COMPETITION ANNOUNCEMENT</h3>
-              <h2 className="text-4xl font-bold text-white mb-6">赛事公告<br />核心要点预览</h2>
+            <div className="w-full md:w-1/3 bg-gradient-to-br from-[#2F76FF]/40 to-[#45B1FF]/40 backdrop-blur-md p-16 flex flex-col justify-center border-r border-white/20">
+              <h3 className="text-blue-100 font-bold tracking-widest mb-6 text-sm uppercase">{t('announcement.subtitle')}</h3>
+              <h2 className="text-4xl font-bold text-white mb-6">{t('announcement.title')}<br />{t('announcement.corePoints')}</h2>
               <div className="w-12 h-1 bg-white/50 mb-8"></div>
               <p className="text-blue-50/90 leading-relaxed">
-                了解大赛的参赛要求、核心原则与合规标准，开启您的AI识图之旅。
+                {t('announcement.description')}
               </p>
             </div>
             <div className="w-full md:w-2/3 bg-white/60 p-16 flex flex-col justify-center">
@@ -311,19 +323,19 @@ export default function App() {
                   <div className="inline-block border-b-2 border-[#2F76FF]/50 pb-1 mb-4">
                     <h4 className="text-xl font-bold text-blue-950 flex items-center gap-2">
                       <div className="w-2 h-2 bg-[#2F76FF] rounded-full"></div>
-                      参赛对象
+                      {t('announcement.target')}
                     </h4>
                   </div>
-                  <p className="text-slate-800 leading-relaxed font-medium">本次大赛以团队为主体申请参赛。团队成员可来自于国内外注册企业；国内外医疗机构、科研院所、事业单位等；国内外各类高校学生。鼓励国内与东盟国家在校学生联合组队参赛。</p>
+                  <p className="text-slate-800 leading-relaxed font-medium">{t('announcement.targetDesc')}</p>
                 </div>
                 <div>
                   <div className="inline-block border-b-2 border-[#2F76FF]/50 pb-1 mb-4">
                     <h4 className="text-xl font-bold text-blue-950 flex items-center gap-2">
                       <div className="w-2 h-2 bg-[#2F76FF] rounded-full"></div>
-                      团队要求
+                      {t('announcement.team')}
                     </h4>
                   </div>
-                  <p className="text-slate-800 leading-relaxed font-medium">同一团队成员可来自于不同机构，同一人只能参加一个团队，同一机构可授权多人参加多个团队，同一参赛团队仅可参加一个赛道，相关限制和要求将在竞赛公告中明确。</p>
+                  <p className="text-slate-800 leading-relaxed font-medium">{t('announcement.teamDesc')}</p>
                 </div>
                 {/* <div>
                   <div className="inline-block border-b-2 border-[#2F76FF]/50 pb-1 mb-4">
@@ -351,8 +363,8 @@ export default function App() {
         {/* Highlights */}
         <section id="highlights" className="max-w-[1600px] mx-auto py-24 px-8 relative z-20 scroll-mt-24">
           <div className="mb-16 text-center">
-            <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">赛事亮点</h2>
-            <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">COMPETITION HIGHLIGHTS</p>
+            <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">{t('highlights.title')}</h2>
+            <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">{t('highlights.subtitle')}</p>
             <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
           </div>
 
@@ -369,8 +381,10 @@ export default function App() {
 
               {/* Content */}
               <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                <h3 className="text-2xl font-bold text-white mb-4 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">战略高度引领</h3>
-                <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">深入实施“人工智能+”行动，写好医学影像先进技术成果在我区转化落地“大文章”。</p>
+                <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{t('highlights.card1Title')}</h3>
+                <div className="min-h-[60px] md:min-h-[72px]">
+                  <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">{t('highlights.card1Desc')}</p>
+                </div>
               </div>
             </div>
 
@@ -386,8 +400,10 @@ export default function App() {
 
               {/* Content */}
               <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                <h3 className="text-2xl font-bold text-white mb-4 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">场景导向鲜明</h3>
-                <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">建立全区统一的检查结果互认机制，推动形成国家标准的高质量医学影像数据集。</p>
+                <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{t('highlights.card2Title')}</h3>
+                <div className="min-h-[60px] md:min-h-[72px]">
+                  <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">{t('highlights.card2Desc')}</p>
+                </div>
               </div>
             </div>
 
@@ -403,8 +419,10 @@ export default function App() {
 
               {/* Content */}
               <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                <h3 className="text-2xl font-bold text-white mb-4 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">生态化培育赋能</h3>
-                <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">构建全链条产业生态，赋能健康广西与东盟合作，促进产、学、研、用深度融合。</p>
+                <h3 className="text-2xl font-bold text-white mb-2 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{t('highlights.card3Title')}</h3>
+                <div className="min-h-[60px] md:min-h-[72px]">
+                  <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">{t('highlights.card3Desc')}</p>
+                </div>
               </div>
             </div>
           </div>
@@ -419,9 +437,9 @@ export default function App() {
             {/* 标题区域 */}
             <div className="mb-16 text-center">
               <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">
-                赛道设置
+                {t('tracks.title')}
               </h2>
-              <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">COMPETITION TRACKS</p>
+              <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">{t('tracks.subtitle')}</p>
               <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
             </div>
 
@@ -463,7 +481,7 @@ export default function App() {
                         Medical Imaging Intelligence
                       </div>
                       <p className="text-white/50 text-sm font-light pt-2 flex items-center gap-2">
-                        悬停右侧探索专项赛道 <span className="text-cyan-400">→</span>
+                        {t('tracks.explore')} <span className="text-cyan-400">→</span>
                       </p>
                     </div>
                   </div>
@@ -547,7 +565,7 @@ export default function App() {
                           {track.desc}
                         </p>
                         <button className="shrink-0 px-5 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-lg hover:bg-blue-600 transition-colors flex items-center gap-2 shadow-[4px_4px_0px_0px_#e2e8f0] hover:shadow-none">
-                          查看赛题 <ChevronRight size={14} />
+                          {t('tracks.viewTask')} <ChevronRight size={14} />
                         </button>
                       </div>
                     </div>
@@ -564,8 +582,8 @@ export default function App() {
 
             {/* Title */}
             <div className="absolute top-12 left-0 w-full text-center z-10">
-              <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">执行节点</h2>
-              <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">TIMELINE</p>
+              <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">{t('timeline.title')}</h2>
+              <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">{t('timeline.subtitle')}</p>
               <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
             </div>
 
@@ -612,12 +630,12 @@ export default function App() {
               <div className="w-[10vw] shrink-0"></div>
 
               {[
-                { date: '2月下旬', month: 2, title: '专家研讨', desc: '40位顶尖专家共研评审标准（广西南宁）' },
-                { date: '3月中下旬', month: 3, title: '新闻发布', desc: '赛事正式启动，报名通道同步开启' },
-                { date: '3月-5月', month: 4, title: '全球宣讲', desc: '走进京沪深蓉及东盟国家，线上线下同步答疑' },
-                { date: '8月-9月', month: 8, title: '初赛阶段', desc: '自动化性能评分 + 专家合规复审' },
-                { date: '10月中旬', month: 10, title: '决赛巅峰', desc: '线下集中答辩，全方位展示方案价值' },
-                { date: '决赛后2天', month: 11, title: '颁奖盛典', desc: '成果发布，表彰先进，推动产业转化' }
+                { date: t('timeline.node1.date'), month: 2, title: t('timeline.node1.title'), desc: t('timeline.node1.desc') },
+                { date: t('timeline.node2.date'), month: 3, title: t('timeline.node2.title'), desc: t('timeline.node2.desc') },
+                { date: t('timeline.node3.date'), month: 4, title: t('timeline.node3.title'), desc: t('timeline.node3.desc') },
+                { date: t('timeline.node4.date'), month: 8, title: t('timeline.node4.title'), desc: t('timeline.node4.desc') },
+                { date: t('timeline.node5.date'), month: 10, title: t('timeline.node5.title'), desc: t('timeline.node5.desc') },
+                { date: t('timeline.node6.date'), month: 11, title: t('timeline.node6.title'), desc: t('timeline.node6.desc') }
               ].map((node, i) => (
                 <TimelineNode key={i} node={node} index={i} activeIndex={activeTimelineIndex} />
               ))}
@@ -631,11 +649,11 @@ export default function App() {
         {/* News */}
         <section id="news" className="max-w-[1600px] mx-auto flex flex-col md:flex-row bg-white/50 backdrop-blur-xl border-y border-white/50 shadow-sm scroll-mt-24 relative z-20">
           <div className="w-full md:w-1/4 p-16 flex flex-col justify-center border-r border-white/30">
-            <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">赛事动态</h2>
-            <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">LATEST NEWS</p>
+            <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">{t('news.title')}</h2>
+            <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">{t('news.subtitle')}</p>
             <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full"></div>
             <div className="mt-12 flex items-center justify-between text-blue-900 border-t border-blue-900/20 pt-6">
-              <span className="font-medium cursor-pointer hover:text-blue-600 transition">了解更多</span>
+              <span className="font-medium cursor-pointer hover:text-blue-600 transition">{t('news.learnMore')}</span>
               <div className="flex space-x-2">
                 <ChevronLeft onClick={() => scrollNews('left')} className="w-5 h-5 cursor-pointer hover:text-blue-600 transition" />
                 <ChevronRight onClick={() => scrollNews('right')} className="w-5 h-5 cursor-pointer hover:text-blue-600 transition" />
@@ -644,10 +662,10 @@ export default function App() {
           </div>
           <div ref={newsScrollRef} className="w-full md:w-3/4 flex overflow-x-auto scrollbar-hide snap-x snap-mandatory">
             {[
-              { date: '2026.03', day: '15', title: '赛事预热：全国医保影像AI识图大赛即将拉开帷幕', category: '赛事新闻', img: '/news1.png' },
-              { date: '2026.03', day: '10', title: '专家观点：如何通过AI赋能医保数据要素转化？', category: '专家视点', img: '/news2.png' },
-              { date: '2026.03', day: '05', title: '宣讲前瞻：首站北京，解析医学影像AI前沿技术标准', category: '官方公告', img: '/news3.png' },
-              { date: '2026.02', day: '28', title: '大赛报名通道正式开启，百万奖金等你来战', category: '赛事新闻', img: '/news4.png' },
+              { date: '2026.03', day: '15', title: t('news.news1.title'), category: t('news.news1.category'), img: '/news1.png' },
+              { date: '2026.03', day: '10', title: t('news.news2.title'), category: t('news.news2.category'), img: '/news2.png' },
+              { date: '2026.03', day: '05', title: t('news.news3.title'), category: t('news.news3.category'), img: '/news3.png' },
+              { date: '2026.02', day: '28', title: t('news.news4.title'), category: t('news.news4.category'), img: '/news4.png' },
             ].map((item, i) => (
               <div key={i} className="min-w-[350px] flex-1 border-r border-white/30 flex flex-col group cursor-pointer bg-white/20 hover:bg-white/60 transition duration-300 snap-start">
                 <div className="p-12 flex-grow">
@@ -672,12 +690,12 @@ export default function App() {
             <div className="flex flex-col lg:flex-row h-auto lg:h-[500px] max-w-[1600px] mx-auto">
               {/* Left Content */}
               <div className="w-full lg:w-1/4 p-16 flex flex-col justify-center border-r border-blue-100 relative z-10">
-                <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">赛事顾问</h2>
-                <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">EXPERT ADVISORS</p>
+                <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">{t('advisors.title')}</h2>
+                <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">{t('advisors.subtitle')}</p>
                 <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full"></div>
 
                 <div className="mt-12 flex items-center justify-between text-blue-900 border-t border-blue-900/20 pt-6">
-                  <span className="font-medium cursor-pointer hover:text-blue-600 transition">了解更多</span>
+                  <span className="font-medium cursor-pointer hover:text-blue-600 transition">{t('advisors.learnMore')}</span>
                   <div className="flex space-x-2">
                     <button
                       onClick={handleAdvisorPrev}
@@ -747,8 +765,8 @@ export default function App() {
           <div className="max-w-[1600px] mx-auto px-8 relative z-10">
             {/* Header */}
             <div className="mb-16 text-center">
-              <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">奖项设置</h2>
-              <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">AWARDS</p>
+              <h2 className="font-serif text-4xl font-bold text-slate-900 mb-4">{t('awards.title')}</h2>
+              <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">{t('awards.subtitle')}</p>
               <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
             </div>
 
@@ -758,35 +776,35 @@ export default function App() {
               <div className="group relative bg-white/20 backdrop-blur-md border border-white/30 p-10 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
                 <div className="flex flex-col items-center text-center mb-6">
                   <div className="inline-block border-b-2 border-blue-500 pb-2">
-                    <h3 className="text-2xl font-bold text-slate-800">综合排名奖</h3>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">Comprehensive Ranking</p>
+                    <h3 className="text-2xl font-bold text-slate-800">{t('awards.compRank')}</h3>
+                    <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">{t('awards.compRankSub')}</p>
                   </div>
                 </div>
-                <p className="text-slate-600 text-sm mb-8 leading-relaxed text-center">综合排名奖用于表彰在决赛阶段整体表现最为突出的参赛团队。</p>
+                <p className="text-slate-600 text-sm mb-8 leading-relaxed text-center">{t('awards.compRankDesc')}</p>
                 <div className="space-y-4">
                   {/* 冠军 */}
                   <div className="bg-gradient-to-r from-amber-50 to-transparent p-4 rounded-xl border border-amber-100/50">
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-amber-700 flex items-center gap-2"><Crown className="w-4 h-4" /> 冠军团队</span>
-                      <span className="font-bold text-amber-600">8名</span>
+                      <span className="font-bold text-amber-700 flex items-center gap-2"><Crown className="w-4 h-4" /> {t('awards.champion')}</span>
+                      <span className="font-bold text-amber-600">{t('awards.winnerCount')}</span>
                     </div>
-                    <p className="text-xs text-amber-900/60">每个赛道产生1名冠军团队</p>
+                    <p className="text-xs text-amber-900/60">{t('awards.championNote')}</p>
                   </div>
                   {/* 亚军 */}
                   <div className="bg-gradient-to-r from-slate-100 to-transparent p-4 rounded-xl border border-slate-200/50">
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-slate-700 flex items-center gap-2"><Medal className="w-4 h-4" /> 亚军团队</span>
-                      <span className="font-bold text-slate-600">8名</span>
+                      <span className="font-bold text-slate-700 flex items-center gap-2"><Medal className="w-4 h-4" /> {t('awards.runnerUp')}</span>
+                      <span className="font-bold text-slate-600">{t('awards.winnerCount')}</span>
                     </div>
-                    <p className="text-xs text-slate-500">每个赛道产生1名亚军团队</p>
+                    <p className="text-xs text-slate-500">{t('awards.runnerUpNote')}</p>
                   </div>
                   {/* 季军 */}
                   <div className="bg-gradient-to-r from-orange-50 to-transparent p-4 rounded-xl border border-orange-200/50">
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-orange-800 flex items-center gap-2"><Medal className="w-4 h-4" /> 季军团队</span>
-                      <span className="font-bold text-orange-700">8名</span>
+                      <span className="font-bold text-orange-800 flex items-center gap-2"><Medal className="w-4 h-4" /> {t('awards.secondRunnerUp')}</span>
+                      <span className="font-bold text-orange-700">{t('awards.winnerCount')}</span>
                     </div>
-                    <p className="text-xs text-orange-900/60">每个赛道产生1名季军团队</p>
+                    <p className="text-xs text-orange-900/60">{t('awards.secondRunnerUpNote')}</p>
                   </div>
                 </div>
               </div>
@@ -795,19 +813,25 @@ export default function App() {
               <div className="group relative bg-white/20 backdrop-blur-md border border-white/30 p-10 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
                 <div className="flex flex-col items-center text-center mb-6">
                   <div className="inline-block border-b-2 border-blue-500 pb-2">
-                    <h3 className="text-2xl font-bold text-slate-800">单项奖</h3>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">Individual Award</p>
+                    <h3 className="text-2xl font-bold text-slate-800">{t('awards.individualRank')}</h3>
+                    <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">{t('awards.individualRankSub')}</p>
                   </div>
                 </div>
-                <p className="text-slate-600 text-sm mb-8 leading-relaxed text-center">用于表彰决赛阶段中在特定维度表现突出的参赛团队。</p>
+                <p className="text-slate-600 text-sm mb-8 leading-relaxed text-center">{t('awards.individualRankDesc')}</p>
                 <div className="space-y-3">
-                  {['最佳技术创新奖', '最具临床价值奖', '最佳可解释性奖', '基层应用潜力奖', '最佳东盟应用潜力奖'].map((award, idx) => (
+                  {[
+                    t('awards.techInnovation'),
+                    t('awards.clinicalValue'),
+                    t('awards.explainability'),
+                    t('awards.localPotential'),
+                    t('awards.aseanPotential')
+                  ].map((award, idx) => (
                     <div key={idx} className="flex justify-between items-center p-3 bg-white/40 rounded-lg border border-white/60 hover:bg-white/80 transition-colors">
                       <span className="text-slate-700 font-medium text-sm flex items-center gap-2">
                         <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
                         {award}
                       </span>
-                      <span className="text-blue-600 font-bold text-sm">1名</span>
+                      <span className="text-blue-600 font-bold text-sm">{t('awards.singleWinnerCount')}</span>
                     </div>
                   ))}
                 </div>
@@ -817,21 +841,21 @@ export default function App() {
               <div className="group relative bg-white/20 backdrop-blur-md border border-white/30 p-10 rounded-3xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
                 <div className="flex flex-col items-center text-center mb-6">
                   <div className="inline-block border-b-2 border-blue-500 pb-2">
-                    <h3 className="text-2xl font-bold text-slate-800">定向价值奖</h3>
-                    <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">Directional Value</p>
+                    <h3 className="text-2xl font-bold text-slate-800">{t('awards.directionalRank')}</h3>
+                    <p className="text-xs text-slate-500 uppercase tracking-wider mt-1">{t('awards.directionalRankSub')}</p>
                   </div>
                 </div>
-                <p className="text-slate-600 text-sm mb-8 leading-relaxed text-center">用于奖励成果体现国家需求导向价值的团队。</p>
+                <p className="text-slate-600 text-sm mb-8 leading-relaxed text-center">{t('awards.directionalRankDesc')}</p>
                 <div className="space-y-4">
                   <div className="p-5 bg-gradient-to-br from-indigo-50/50 to-purple-50/50 rounded-xl border border-indigo-100/50 relative overflow-hidden group-hover:border-indigo-200 transition-colors">
                     <div className="absolute top-0 right-0 w-16 h-16 bg-indigo-400/10 rounded-full blur-xl -mr-4 -mt-4"></div>
-                    <h4 className="font-bold text-indigo-900 mb-1">医保智能审核应用</h4>
-                    <p className="text-indigo-600 text-sm font-medium">潜力奖</p>
+                    <h4 className="font-bold text-indigo-900 mb-1">{t('awards.smartAudit')}</h4>
+                    <p className="text-indigo-600 text-sm font-medium">{t('awards.potentialAward')}</p>
                   </div>
                   <div className="p-5 bg-gradient-to-br from-purple-50/50 to-pink-50/50 rounded-xl border border-purple-100/50 relative overflow-hidden group-hover:border-purple-200 transition-colors">
                     <div className="absolute top-0 right-0 w-16 h-16 bg-purple-400/10 rounded-full blur-xl -mr-4 -mt-4"></div>
-                    <h4 className="font-bold text-purple-900 mb-1">基层影像辅助诊断</h4>
-                    <p className="text-purple-600 text-sm font-medium">示范奖</p>
+                    <h4 className="font-bold text-purple-900 mb-1">{t('awards.localDiagnosis')}</h4>
+                    <p className="text-purple-600 text-sm font-medium">{t('awards.demoAward')}</p>
                   </div>
                 </div>
               </div>
@@ -841,7 +865,7 @@ export default function App() {
             <div className="mt-12 bg-white/40 backdrop-blur-md border border-white/60 rounded-2xl p-6 text-center shadow-sm">
               <p className="text-slate-700 font-medium">
                 <span className="text-blue-600 mr-2">✦</span>
-                除以上奖项外，大赛还设置<span className="font-bold text-slate-900 mx-1">一等奖、二等奖、三等奖</span>若干名。
+                {t('awards.footerNotePrefix')}<span className="font-bold text-slate-900 mx-1">{t('awards.standardAwards')}</span>{t('awards.footerNoteSuffix')}
                 <span className="text-blue-600 ml-2">✦</span>
               </p>
             </div>
@@ -858,18 +882,19 @@ export default function App() {
                     <div className="flex items-center gap-4 cursor-pointer" onClick={() => scrollToSection('hero')}>
                       <img
                         src="/logo.png"
-                        alt="全国医保影像AI识图大赛"
+                        alt={t('nav.home')}
                         className="h-20 w-auto"
                       />
-                      <span className="text-2xl font-bold text-white tracking-wider">
-                        全国医保影像AI识图大赛
+                      <span className={`font-bold text-white tracking-wider leading-tight ${i18n.language === 'en' ? 'text-lg md:text-xl' : 'text-2xl'
+                        }`}>
+                        {t('nav.home')}
                       </span>
                     </div>
                   </div>
                 </div>
 
                 <div className="mt-8">
-                  <h4 className="text-white font-bold mb-4 text-sm tracking-widest uppercase">交流群 (QQ)</h4>
+                  <h4 className="text-white font-bold mb-4 text-sm tracking-widest uppercase">{t('footer.qqGroup')}</h4>
                   <div className="grid grid-cols-2 gap-4 text-slate-400 text-sm">
                     {[
                       { id: 1, num: '1079047118', img: '/qr11.png' },
@@ -883,7 +908,7 @@ export default function App() {
                     ].map((group) => (
                       <div key={group.id} className="relative group cursor-pointer inline-flex items-center gap-2 hover:text-blue-400 transition-colors">
                         <span className="w-1.5 h-1.5 rounded-full bg-blue-500/50 group-hover:bg-blue-400"></span>
-                        赛道 {group.id}: {group.num}
+                        {t('footer.track')} {group.id}: {group.num}
 
                         {/* QR Code Tooltip */}
                         <div className="absolute bottom-full left-0 mb-2 hidden group-hover:block z-50">
@@ -893,7 +918,7 @@ export default function App() {
                               alt={`QQ Group ${group.id} QR Code`}
                               className="w-36"
                             />
-                            <div className="text-center text-xs text-slate-600 mt-1 font-medium">扫码加入群 {group.id}</div>
+                            <div className="text-center text-xs text-slate-600 mt-1 font-medium">{t('footer.scanToJoin')} {group.id}</div>
                           </div>
                           {/* Triangle pointer */}
                           <div className="absolute -bottom-2 left-4 w-4 h-4 bg-white border-b border-r border-slate-200 transform rotate-45"></div>
@@ -906,50 +931,50 @@ export default function App() {
                 <div className="mt-8 text-slate-400 text-sm border-t border-white/10 pt-6">
                   <p className="mb-2 flex items-center gap-2">
                     <span className="w-4 h-4 flex items-center justify-center rounded-full bg-white/10 text-[10px]">✉</span>
-                    邮箱：contact@competition2026.com
+                    {t('footer.emailLabel')}contact@competition2026.com
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-col md:flex-row gap-16 md:w-2/3 justify-end">
                 <div className="max-w-xs">
-                  <h4 className="text-white font-bold mb-6 text-lg">组织机构</h4>
+                  <h4 className="text-white font-bold mb-6 text-lg">{t('nav.organization')}</h4>
                   <div className="space-y-6 text-sm">
                     <div>
-                      <span className="text-blue-400 font-medium block mb-2">主办单位</span>
+                      <span className="text-blue-400 font-medium block mb-2">{t('footer.organizer')}</span>
                       <ul className="space-y-1 text-slate-300">
-                        <li>国家医疗保障局</li>
-                        <li>广西壮族自治区人民政府</li>
+                        <li>{t('footer.org1')}</li>
+                        <li>{t('footer.org2')}</li>
                       </ul>
                     </div>
                     <div>
-                      <span className="text-blue-400 font-medium block mb-2">承办单位</span>
+                      <span className="text-blue-400 font-medium block mb-2">{t('footer.coOrganizer')}</span>
                       <ul className="space-y-1 text-slate-300">
-                        <li>国家医疗保障局大数据中心</li>
-                        <li>中国—东盟国家人工智能应用合作中心</li>
-                        <li>广西壮族自治区医疗保障局</li>
-                        <li>广西壮族自治区科技厅</li>
-                        <li>广西壮族自治区卫生健康委员会</li>
-                        <li className="leading-relaxed">广西壮族自治区大数据发展局</li>
+                        <li>{t('footer.org3')}</li>
+                        <li>{t('footer.org4')}</li>
+                        <li>{t('footer.org5')}</li>
+                        <li>{t('footer.org6')}</li>
+                        <li>{t('footer.org7')}</li>
+                        <li className="leading-relaxed">{t('footer.org8')}</li>
                       </ul>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h4 className="text-white font-bold mb-6 text-lg">快捷链接</h4>
+                  <h4 className="text-white font-bold mb-6 text-lg">{t('footer.quickLinks')}</h4>
                   <ul className="space-y-3 text-slate-300 text-sm">
-                    <li><button onClick={() => scrollToSection('announcement')} className="hover:text-blue-400 transition cursor-pointer">赛事公告</button></li>
-                    <li><button onClick={() => scrollToSection('timeline')} className="hover:text-blue-400 transition cursor-pointer">执行节点</button></li>
-                    <li><button onClick={() => scrollToSection('tracks')} className="hover:text-blue-400 transition cursor-pointer">赛道设置</button></li>
-                    <li><a href="#" className="hover:text-blue-400 transition">赛事报名</a></li>
+                    <li><button onClick={() => scrollToSection('announcement')} className="hover:text-blue-400 transition cursor-pointer">{t('nav.announcement')}</button></li>
+                    <li><button onClick={() => scrollToSection('timeline')} className="hover:text-blue-400 transition cursor-pointer">{t('nav.timeline')}</button></li>
+                    <li><button onClick={() => scrollToSection('tracks')} className="hover:text-blue-400 transition cursor-pointer">{t('nav.tracks')}</button></li>
+                    <li><a href="#" className="hover:text-blue-400 transition">{t('hero.btnRegister')}</a></li>
                   </ul>
                 </div>
               </div>
             </div>
 
             <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
-              <p>Copyright © 2026 全国医保影像 AI 识图大赛. All rights reserved.</p>
+              <p>Copyright © 2026 {t('nav.home')}. All rights reserved.</p>
               <button
                 onClick={() => scrollToSection('hero')}
                 className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-white/10 transition mt-4 md:mt-0 cursor-pointer"

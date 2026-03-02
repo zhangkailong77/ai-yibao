@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Menu, X, Activity } from 'lucide-react';
+import { Menu, X, Activity, Globe } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Navbar() {
+  const { t, i18n } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -15,26 +17,28 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: '首页', href: '#' },
-    { name: '赛事公告', href: '#announcement' },
-    { name: '赛事亮点', href: '#highlights' },
-    { name: '赛道设置', href: '#tracks' },
-    { name: '执行节点', href: '#timeline' },
-    { name: '赛事动态', href: '#news' },
-    { name: '赛事顾问', href: '#advisors' },
-    { name: '奖项设置', href: '#awards' },
-    { name: '组织机构', href: '#organization' },
+    { name: t('nav.announcement'), href: '#announcement' },
+    { name: t('nav.highlights'), href: '#highlights' },
+    { name: t('nav.tracks'), href: '#tracks' },
+    { name: t('nav.timeline'), href: '#timeline' },
+    { name: t('nav.news'), href: '#news' },
+    { name: t('nav.advisors'), href: '#advisors' },
+    { name: t('nav.awards'), href: '#awards' },
+    { name: t('nav.organization'), href: '#organization' },
   ];
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(i18n.language === 'zh' ? 'en' : 'zh');
+  };
 
   return (
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/70 backdrop-blur-lg border-b border-white/20 shadow-sm'
-          : 'bg-transparent'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
+        ? 'bg-white/70 backdrop-blur-lg border-b border-white/20 shadow-sm'
+        : 'bg-transparent'
+        }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between">
@@ -44,7 +48,7 @@ export default function Navbar() {
               <Activity size={24} />
             </div>
             <span className={`text-xl font-bold tracking-tight ${isScrolled ? 'text-slate-900' : 'text-white'}`}>
-              全国医保影像AI识图大赛
+              {t('nav.home')}
             </span>
           </div>
 
@@ -55,9 +59,8 @@ export default function Navbar() {
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-blue-500 ${
-                    isScrolled ? 'text-slate-600' : 'text-slate-200'
-                  }`}
+                  className={`text-sm font-medium transition-colors hover:text-blue-500 ${isScrolled ? 'text-slate-600' : 'text-slate-200'
+                    }`}
                 >
                   {link.name}
                 </a>
@@ -67,19 +70,22 @@ export default function Navbar() {
 
           {/* Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            <button className={`text-sm font-medium transition-colors hover:text-blue-500 ${
-              isScrolled ? 'text-slate-600' : 'text-slate-200'
-            }`}>
-              操作手册
+            <button className={`text-sm font-medium transition-colors hover:text-blue-500 ${isScrolled ? 'text-slate-600' : 'text-slate-200'
+              }`}>
+              {t('nav.manual')}
             </button>
-            <button className={`text-sm font-medium transition-colors hover:text-blue-500 ${
-              isScrolled ? 'text-slate-600' : 'text-slate-200'
-            }`}>
-              登录
+            <button className={`text-sm font-medium transition-colors hover:text-blue-500 ${isScrolled ? 'text-slate-600' : 'text-slate-200'
+              }`}>
+              {t('nav.login')}
             </button>
             <button className="rounded-full bg-blue-600 px-6 py-2 text-sm font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-700 hover:shadow-blue-500/50">
-              报名系统
+              {t('nav.registration')}
             </button>
+            <div className={`flex items-center gap-1 cursor-pointer hover:text-blue-500 transition ${isScrolled ? 'text-slate-600' : 'text-slate-200'
+              }`} onClick={toggleLanguage}>
+              <Globe size={18} />
+              <span className="text-xs font-bold">{i18n.language === 'zh' ? 'EN' : '中'}</span>
+            </div>
           </div>
 
           {/* Mobile menu button */}
@@ -113,10 +119,17 @@ export default function Navbar() {
             ))}
             <div className="mt-4 flex flex-col gap-2 border-t border-slate-200 pt-4">
               <button className="w-full rounded-md px-3 py-2 text-left text-base font-medium text-slate-700 hover:bg-slate-50">
-                登录
+                {t('nav.login')}
               </button>
               <button className="w-full rounded-md bg-blue-600 px-3 py-2 text-center text-base font-medium text-white hover:bg-blue-700">
-                报名系统
+                {t('nav.registration')}
+              </button>
+              <button
+                onClick={toggleLanguage}
+                className="w-full rounded-md px-3 py-2 text-left text-base font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2"
+              >
+                <Globe size={18} />
+                {i18n.language === 'zh' ? 'Switch to English' : '切换至中文'}
               </button>
             </div>
           </div>

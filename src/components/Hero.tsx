@@ -1,7 +1,9 @@
 import { motion } from 'motion/react';
 import { ChevronRight, Calendar, MapPin } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Hero() {
+  const { t } = useTranslation();
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-slate-900">
       {/* Background Image with Overlay */}
@@ -27,7 +29,7 @@ export default function Hero() {
             className="mb-6 inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-300 backdrop-blur-md"
           >
             <span className="flex h-2 w-2 rounded-full bg-blue-400 mr-2 animate-pulse"></span>
-            全国医保影像AI识图大赛报名正式启动
+            {t('hero.badge')}
           </motion.div>
 
           <motion.h1
@@ -36,8 +38,8 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl"
           >
-            慧眼识图 <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">影领未来</span>
+            {t('hero.title1')} <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">{t('hero.title2')}</span>
           </motion.h1>
 
           <motion.p
@@ -46,7 +48,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-xl text-slate-300 max-w-2xl font-light"
           >
-            集中检验人工智能技术在医学影像分析领域的实际能力，推动人工智能技术在辅助诊疗、健康管理和医保服务等场景中的探索应用。
+            {t('hero.description')}
           </motion.p>
 
           <motion.div
@@ -57,12 +59,12 @@ export default function Hero() {
           >
             <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5 text-blue-400" />
-              <span>2025年</span>
+              <span>{t('hero.year')}</span>
             </div>
             <div className="hidden sm:block text-slate-600">|</div>
             <div className="flex items-center gap-2">
               <MapPin className="h-5 w-5 text-blue-400" />
-              <span>中国 · 广西</span>
+              <span>{t('hero.location')}</span>
             </div>
           </motion.div>
 
@@ -73,11 +75,11 @@ export default function Hero() {
             className="mt-10 flex flex-wrap gap-4"
           >
             <button className="group flex items-center gap-2 rounded-full bg-blue-600 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-blue-500/30 transition-all hover:bg-blue-500 hover:shadow-blue-500/50 hover:-translate-y-1">
-              参赛报名
+              {t('hero.btnRegister')}
               <ChevronRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </button>
             <button className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 py-4 text-lg font-semibold text-white backdrop-blur-md transition-all hover:bg-white/10 hover:border-white/30">
-              了解详情
+              {t('hero.btnDetails')}
             </button>
           </motion.div>
         </div>

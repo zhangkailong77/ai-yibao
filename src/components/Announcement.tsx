@@ -1,7 +1,9 @@
 import { motion } from 'motion/react';
 import { FileText, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 export default function Announcement() {
+  const { t } = useTranslation();
   const announcements = [
     {
       id: 1,
@@ -35,14 +37,14 @@ export default function Announcement() {
         <div className="flex flex-col items-center justify-center mb-10">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl flex items-center gap-4">
             <span className="h-1 w-8 bg-blue-600 rounded-full"></span>
-            大赛意义
+            {t('announcement.title')}
             <span className="h-1 w-8 bg-blue-600 rounded-full"></span>
           </h2>
-          <p className="mt-2 text-sm font-medium tracking-widest text-slate-500 uppercase">Significance</p>
+          <p className="mt-2 text-sm font-medium tracking-widest text-slate-500 uppercase">{t('announcement.subtitle')}</p>
         </div>
 
         <div className="mb-10 text-center text-slate-600 max-w-4xl mx-auto leading-relaxed">
-          为深入贯彻落实党中央、国务院关于发展新质生产力、推进“人工智能＋”行动的决策部署，充分发挥医保数据要素在医疗保障和医药健康产业中的赋能作用。本次大赛围绕医学影像这一关键数据，集中检验人工智能技术在医学影像分析领域的实际能力，推动人工智能技术在辅助诊疗、健康管理和医保服务等场景中的探索应用，促进技术创新与产业发展良性互动，培育面向医保应用场景的人工智能技术生态，助力数字中国、健康中国建设。
+          {t('announcement.description')}
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -57,7 +59,7 @@ export default function Announcement() {
               className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white/50 p-6 transition-all hover:-translate-y-1 hover:border-blue-300 hover:bg-white hover:shadow-xl hover:shadow-blue-500/10"
             >
               <div className="absolute right-0 top-0 h-32 w-32 -translate-y-16 translate-x-16 rounded-full bg-blue-50 transition-transform group-hover:scale-150" />
-              
+
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center justify-center h-10 w-10 rounded-full bg-blue-100 text-blue-600">
@@ -73,7 +75,7 @@ export default function Announcement() {
                   {item.title}
                 </h3>
               </div>
-              
+
               <div className="relative z-10 mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
                 <span className="text-sm text-slate-500">{item.date}</span>
                 <ArrowRight className="h-5 w-5 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-blue-600" />
@@ -84,7 +86,7 @@ export default function Announcement() {
 
         <div className="mt-10 flex justify-center">
           <button className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-transparent px-6 py-2.5 text-sm font-medium text-slate-700 transition-all hover:border-blue-600 hover:bg-blue-50 hover:text-blue-700">
-            查看更多公告
+            {t('announcement.btnMore')}
           </button>
         </div>
       </motion.div>
