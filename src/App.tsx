@@ -986,12 +986,12 @@ export default function App() {
                       {[
                         { date: '3月上旬', month: 3, title: '专家研讨会', location: '广西 · 南宁', desc: '组委会组织3天专题研讨，40位跨领域专家参会，按8个赛道分组完善评审规则，形成科学、统一、可操作的标准体系。' },
                         { date: '3月中下旬', month: 3, title: '新闻发布会', location: '广西 · 南宁', desc: '由国家医疗保障局与广西壮族自治区人民政府联合主办，正式发布大赛主题、赛道设置、组织架构、数据安全机制及平台报名入口。' },
-                        { date: '4月上旬', month: 4, title: '大赛宣讲会（北京站）', location: '北京', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲，预计线下70–100人参会。' },
-                        { date: '4月下旬', month: 4, title: '大赛宣讲会（上海站）', location: '上海', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲，预计线下70–100人参会。' },
-                        { date: '5月上旬', month: 5, title: '大赛宣讲会（深圳站）', location: '深圳', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲，预计线下70–100人参会。' },
-                        { date: '5月下旬', month: 5, title: '大赛宣讲会（成都站）', location: '成都', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲，预计线下70–100人参会。' },
-                        { date: '6月上旬', month: 6, title: '大赛宣讲会（马来西亚站）', location: '马来西亚 · 吉隆坡', flag: 'https://flagcdn.com/w80/my.png', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲，预计线下70–100人参会。' },
-                        { date: '6月下旬', month: 6, title: '大赛宣讲会（越南站）', location: '越南 · 河内', flag: 'https://flagcdn.com/w80/vn.png', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲，预计线下70–100人参会。' },
+                        { date: '4月上旬', month: 4, title: '大赛宣讲会（北京站）', location: '北京', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。' },
+                        { date: '4月下旬', month: 4, title: '大赛宣讲会（上海站）', location: '上海', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。' },
+                        { date: '5月上旬', month: 5, title: '大赛宣讲会（深圳站）', location: '深圳', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。' },
+                        { date: '5月下旬', month: 5, title: '大赛宣讲会（成都站）', location: '成都', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。' },
+                        { date: '6月上旬', month: 6, title: '大赛宣讲会（马来西亚站）', location: '马来西亚 · 吉隆坡', flag: 'https://flagcdn.com/w80/my.png', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。' },
+                        { date: '6月下旬', month: 6, title: '大赛宣讲会（越南站）', location: '越南 · 河内', flag: 'https://flagcdn.com/w80/vn.png', desc: '围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。' },
                         { date: '8月1日－9月30日', month: 8, title: '初赛', location: '线上评测 + 线下评审', desc: '采用“自动化评分+人工合规复审+专家评审+结果公示”机制，综合成绩=自动化评分60%+专家评分40%，每赛道公示合格队伍进入决赛（不超过5支）。' },
                         { date: '10月中旬', month: 10, title: '决赛', location: '广西 · 南宁', desc: '线下集中答辩，包含项目陈述、临床与工程演示、非技术场景说明及专家问答；由32名专家组成评审委员会，按“性能创新40%+临床价值40%+工程化20%”综合评定。' },
                         { date: '决赛后2天', month: 11, title: '颁奖仪式', location: '广西 · 南宁', desc: '作为大赛总结与成果发布活动，时长控制在120分钟内，聚焦成果展示、先进表彰与优秀技术转化应用。' }
@@ -1237,18 +1237,20 @@ export default function App() {
               </section>
 
               {/* Guangxi Architecture Silhouette Decoration */}
-              {/* Guangxi Architecture Silhouette Decoration */}
-              <div className="relative w-full pointer-events-none z-20 -mb-4">
+              <div className="relative w-full pointer-events-none z-0 -mb-3 bg-white">
+                {/* 1. bg-white: 确保图片透明部分透出来的是白色，而不是底层的蓝色背景 */}
+                {/* 2. -mb-24: 增加负外边距，数值越大，剪影就被页脚盖住越多 (可根据视觉效果调整数值) */}
+
                 <img
-                  src="/jianying2.png"
+                  src="/jianying6.png"
                   alt="Guangxi Silhouette"
-                  className="w-full h-auto block"
+                  className="w-full h-auto block align-bottom"
                   referrerPolicy="no-referrer"
                 />
               </div>
 
               {/* Footer */}
-              <footer id="organization" className="bg-slate-950 text-white py-16 relative overflow-hidden">
+              <footer id="organization" className="bg-black text-white py-16 relative overflow-hidden">
                 <div className="max-w-[1600px] mx-auto px-16 relative z-10">
                   <div className="flex flex-col md:flex-row justify-between items-start mb-16">
                     <div className="mb-8 md:mb-0 md:w-1/3">

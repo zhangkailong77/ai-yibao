@@ -98,34 +98,70 @@
         "title": "Timeline",
         "subtitle": "TIMELINE",
         "node1": {
-            "date": "Late Feb",
+            "date": "Early March",
             "title": "Expert Seminar",
-            "desc": "40 top experts discuss evaluation standards (Nanning, Guangxi)"
+            "location": "Nanning, Guangxi",
+            "desc": "A 3-day specialized seminar with 40 interdisciplinary experts to refine the evaluation rules across 8 tracks, forming a scientific and standardized system."
         },
         "node2": {
-            "date": "Mid-Late Mar",
-            "title": "Press Release",
-            "desc": "Competition officially starts, registration opens"
+            "date": "Mid-Late March",
+            "title": "Press Conference",
+            "location": "Nanning, Guangxi",
+            "desc": "Jointly hosted by NHSA and the Guangxi Government to officially release the theme, tracks, structure, and registration entries."
         },
         "node3": {
-            "date": "Mar-May",
-            "title": "Global Promotion",
-            "desc": "Promotion in Beijing, Shanghai, Shenzhen, Chengdu and ASEAN countries"
+            "date": "Early April",
+            "title": "Promotion (Beijing)",
+            "location": "Beijing",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
         },
         "node4": {
-            "date": "Aug-Sep",
-            "title": "Preliminary Stage",
-            "desc": "Automated performance scoring + expert compliance review"
+            "date": "Late April",
+            "title": "Promotion (Shanghai)",
+            "location": "Shanghai",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
         },
         "node5": {
-            "date": "Mid-Oct",
-            "title": "Final Peak",
-            "desc": "Offline defense, full presentation of solution value"
+            "date": "Early May",
+            "title": "Promotion (Shenzhen)",
+            "location": "Shenzhen",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
         },
         "node6": {
+            "date": "Late May",
+            "title": "Promotion (Chengdu)",
+            "location": "Chengdu",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node7": {
+            "date": "Early June",
+            "title": "Promotion (Malaysia)",
+            "location": "Kuala Lumpur, Malaysia",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node8": {
+            "date": "Late June",
+            "title": "Promotion (Vietnam)",
+            "location": "Hanoi, Vietnam",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node9": {
+            "date": "Aug 1 - Sep 30",
+            "title": "Preliminary Stage",
+            "location": "Online + Offline Review",
+            "desc": "Mechanisms including automated scoring, compliance review, and expert evaluation to select top 5 teams per track for the final."
+        },
+        "node10": {
+            "date": "Mid-October",
+            "title": "Final Stage",
+            "location": "Nanning, Guangxi",
+            "desc": "Offline defense sessions evaluated on technical innovation (40%), clinical value (40%), and engineering feasibility (20%)."
+        },
+        "node11": {
             "date": "2 Days After Final",
             "title": "Award Ceremony",
-            "desc": "Results released, commendation, promote industrial transformation"
+            "location": "Nanning, Guangxi",
+            "desc": "A summary and results release event focusing on achievements exhibition, commendation, and technology transformation."
         }
     },
     "news": {
