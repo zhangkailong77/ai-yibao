@@ -1,5 +1,6 @@
 {
     "nav": {
+        "index": "首页",
         "home": "全国医保影像AI识图大赛",
         "announcement": "赛事公告",
         "highlights": "赛事亮点",
@@ -11,7 +12,9 @@
         "organization": "组织机构",
         "manual": "操作手册",
         "login": "登录",
-        "registration": "报名系统"
+        "registration": "报名系统",
+        "results": "赛果展示",
+        "guide": "报名指引"
     },
     "hero": {
         "badge": "全国医保影像AI识图大赛报名正式启动",

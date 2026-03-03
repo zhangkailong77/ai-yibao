@@ -1,5 +1,6 @@
 {
     "nav": {
+        "index": "home",
         "home": "National Medical Insurance AI Image Recognition Competition",
         "announcement": "Announcement",
         "highlights": "Highlights",
@@ -11,7 +12,9 @@
         "organization": "Organizations",
         "manual": "Manual",
         "login": "Login",
-        "registration": "Registration"
+        "registration": "Registration",
+        "results": "Results",
+        "guide": "Guide"
     },
     "hero": {
         "badge": "Competition Registration Formally Started",
