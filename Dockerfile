@@ -1,44 +1,51 @@
-# 阶段1：构建阶段
+# =========================
+# 阶段1：前端构建
+# =========================
 FROM node:20-alpine AS builder
 
-# node-gyp 编译 better-sqlite3 所需依赖
-RUN apk add --no-cache python3 make g++
+# 1) 换 Alpine 镜像源（加速）
+# 2) 安装 node-gyp 依赖（better-sqlite3 需要）
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories \
+ && apk update \
+ && apk add --no-cache python3 make g++
 
-# 设置工作目录
 WORKDIR /app
 
-# 复制依赖描述文件
+# 先复制依赖文件，利用 Docker 缓存
 COPY package*.json ./
 
-# 安装依赖
-RUN npm install
+# npm 源加速 + 安装依赖
+RUN npm config set registry https://registry.npmmirror.com \
+ && npm install
 
-# 复制所有源代码
+# 再复制项目源码
 COPY . .
 
-# 构建应用
+# 构建
 RUN npm run build
 
-# 阶段2：生产阶段
+
+# =========================
+# 阶段2：生产运行（Nginx）
+# =========================
 FROM nginx:alpine
 
-# 安装 tzdata 用于时区设置
-RUN apk add --no-cache tzdata
+# 换 Alpine 源并安装时区数据
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories \
+ && apk update \
+ && apk add --no-cache tzdata
 
-# 设置时区为上海
 ENV TZ=Asia/Shanghai
 
-# 复制构建产物
+# 复制构建产物（确认是 dist 目录）
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 # 复制 nginx 配置
 COPY nginx-https.conf /etc/nginx/conf.d/default.conf
 
-# 可选：复制环境示例文件
+# 可选：前端运行时读取的环境示例文件
 COPY .env.example /usr/share/nginx/html/.env
 
-# 暴露端口
 EXPOSE 80 443
 
-# 启动 nginx
 CMD ["nginx", "-g", "daemon off;"]
