@@ -28,7 +28,8 @@ import {
   CheckCircle2,
   AlertCircle,
   Info,
-  ChevronDown
+  ChevronDown,
+  User
 } from 'lucide-react';
 import { motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent } from 'motion/react';
 import Markdown from 'react-markdown';
@@ -213,11 +214,11 @@ export default function App() {
     offset: ["start start", "end end"]
   });
 
-  const x = useTransform(timelineProgress, [0, 1], ["0%", "-70%"]);
+  const x = useTransform(timelineProgress, [0, 1], ["0%", "-55%"]);
   const [activeTimelineIndex, setActiveTimelineIndex] = useState(0);
 
   useMotionValueEvent(timelineProgress, "change", (latest) => {
-    const sectionCount = 11; // Change to match your actual node count
+    const sectionCount = 6; // Change to match your actual node count
     const index = Math.min(Math.floor(latest * sectionCount), sectionCount - 1);
     setActiveTimelineIndex(index);
   });
@@ -392,8 +393,16 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex items-center space-x-6 text-white">
-              <Search className="w-7 h-7 cursor-pointer hover:text-blue-300 transition" />
+            <div className="flex items-center space-x-8 text-white">
+              <button
+                onClick={() => setShowAuthModal(true)}
+                className="hidden xl:flex items-center gap-2 px-6 py-2.5 bg-blue-600/20 hover:bg-blue-600/40 backdrop-blur-md border border-white/20 rounded-full font-bold transition-all duration-300 active:scale-95 text-lg"
+              >
+                <User size={20} className="text-blue-300" />
+                <span>{t('nav.login')}</span>
+              </button>
+
+              <Search className="w-8 h-8 cursor-pointer hover:text-blue-300 transition" />
 
               {/* 语言选择下拉菜单 */}
               <div className="relative" ref={langMenuRef}>
@@ -475,7 +484,11 @@ export default function App() {
               className="w-full"
             >
               {/* Floating Right Scroll Spy Menu */}
-              <div className="fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 bg-white/60 backdrop-blur-lg border border-white/30 p-6 rounded-2xl shadow-2xl">
+              <div 
+                className={`fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 bg-white/60 backdrop-blur-lg border border-white/30 p-6 rounded-2xl shadow-2xl transition-all duration-500 ${
+                  activeSection === 'hero' ? 'opacity-0 translate-x-10 pointer-events-none' : 'opacity-100 translate-x-0'
+                }`}
+              >
                 {homeNavItems.map((item) => (
                   <div
                     key={item.id}
@@ -528,14 +541,17 @@ export default function App() {
                 ></div>
 
                 <div className="relative z-10 max-w-[1600px] mx-auto px-16 w-full pt-20 flex flex-col items-center text-center">
-                  <h1 className="text-white text-6xl md:text-[106px] mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu">
+                  <h1 className={`text-white text-6xl mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu ${i18n.language === 'en' ? 'md:text-[80px]' : 'md:text-[106px]'
+                    }`}>
                     {t('nav.home')}
                   </h1>
 
                   <div className="mb-30">
-                    <p className="text-2xl md:text-3xl text-white mb-3 tracking-widest uppercase drop-shadow-md custom-font-sharp">
-                      {t('hero.subtitle')}
-                    </p>
+                    {i18n.language !== 'en' && (
+                      <p className="text-2xl md:text-3xl text-white mb-3 tracking-widest uppercase drop-shadow-md custom-font-sharp">
+                        {t('hero.subtitle')}
+                      </p>
+                    )}
 
                     {/* 下划线 */}
                     <div className="w-305 h-0.5 bg-white/40 rounded-full"></div>
@@ -720,16 +736,16 @@ export default function App() {
                     className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center mt-20"
                   >
                     {/* Sine Wave SVG */}
-                    <svg className="absolute top-1/2 -translate-y-1/2 left-[15vw] w-[6500px] h-[300px] overflow-visible pointer-events-none z-0" viewBox="0 0 6500 300" preserveAspectRatio="none">
+                    <svg className="absolute top-1/2 -translate-y-1/2 left-[15vw] w-[2800px] h-[300px] overflow-visible pointer-events-none z-0" viewBox="0 0 2800 300" preserveAspectRatio="none">
                       <path
-                        d="M 0 150 Q 250 50, 500 150 T 1000 150 T 1500 150 T 2000 150 T 2500 150 T 3000 150 T 3500 150 T 4000 150 T 4500 150 T 5000 150 T 5500 150 T 6000 150"
+                        d="M 0 150 Q 250 50, 500 150 T 1000 150 T 1500 150 T 2000 150 T 2500 150 Q 2750 250, 2750 250"
                         fill="none"
                         stroke="url(#wave-gradient)"
                         strokeWidth="2"
                         strokeDasharray="8 8"
                       />
                       <path
-                        d="M 0 150 Q 250 50, 500 150 T 1000 150 T 1500 150 T 2000 150 T 2500 150 T 3000 150 T 3500 150 T 4000 150 T 4500 150 T 5000 150 T 5500 150 T 6000 150"
+                        d="M 0 150 Q 250 50, 500 150 T 1000 150 T 1500 150 T 2000 150 T 2500 150 Q 2750 250, 2750 250"
                         fill="none"
                         stroke="url(#flow-gradient)"
                         strokeWidth="4"
@@ -759,12 +775,7 @@ export default function App() {
                     {[
                       { date: '3月上旬', month: 3, title: '专家研讨会', location: '广西 · 南宁', desc: '组织专家分组研讨，完善8大赛道评审规则与标准体系。' },
                       { date: '3月中下旬', month: 3, title: '新闻发布会', location: '广西 · 南宁', desc: '正式发布大赛主题、赛道设置、组织架构及报名入口。' },
-                      { date: '4月上旬', month: 4, title: '大赛宣讲会（北京站）', location: '北京', desc: '政策规则解读、参赛动员及专家答疑（线下+直播）。' },
-                      { date: '4月下旬', month: 4, title: '大赛宣讲会（上海站）', location: '上海', desc: '政策规则解读、参赛动员及专家答疑（线下+直播）。' },
-                      { date: '5月上旬', month: 5, title: '大赛宣讲会（深圳站）', location: '深圳', desc: '政策规则解读、参赛动员及专家答疑（线下+直播）。' },
-                      { date: '5月下旬', month: 5, title: '大赛宣讲会（成都站）', location: '成都', desc: '政策规则解读、参赛动员及专家答疑（线下+直播）。' },
-                      { date: '6月上旬', month: 6, title: '大赛宣讲会（马来西亚站）', location: '吉隆坡', flag: 'https://flagcdn.com/w80/my.png', desc: '面向东盟地区开展政策宣讲、参赛动员及专家答疑。' },
-                      { date: '6月下旬', month: 6, title: '大赛宣讲会（越南站）', location: '河内', flag: 'https://flagcdn.com/w80/vn.png', desc: '面向东盟地区开展政策宣讲、参赛动员及专家答疑。' },
+                      { date: '7月31日', month: 7, title: '报名截止', location: '大赛官网', desc: '截止提交参赛报名信息，逾期系统将不再受理新团队注册。' },
                       { date: '8月1日－9月30日', month: 8, title: '初赛', location: '线上评测 + 线下评审', desc: '自动化评分与专家评审结合，各赛道优选前5名进入决赛。' },
                       { date: '10月中旬', month: 10, title: '决赛', location: '广西 · 南宁', desc: '线下集中答辩与演示，多维度综合评估临床价值与创新性。' },
                       { date: '决赛后2天', month: 11, title: '颁奖仪式', location: '广西 · 南宁', desc: '展示大赛成果，表彰先进队伍，推动优秀技术转化应用。' }
@@ -798,11 +809,19 @@ export default function App() {
                           onClick={() => setActiveNewsCategory(cat.id)}
                           className={`px-6 py-4 rounded-2xl font-bold transition-all duration-300 border text-left flex items-center justify-between group
                             ${activeNewsCategory === cat.id
-                              ? 'bg-blue-600 text-white border-blue-400 shadow-[0_4px_15px_rgba(37,99,235,0.3)] translate-x-2'
-                              : 'bg-white/40 text-slate-600 border-white/60 hover:bg-white/80 backdrop-blur-md'
+                              ? 'bg-blue-600/10 text-blue-600 border-blue-500/30 shadow-[0_8px_32px_rgba(37,99,235,0.1)] translate-x-3 backdrop-blur-2xl'
+                              : 'bg-white/5 text-slate-500 border-white/10 hover:bg-white/20 hover:text-slate-700 backdrop-blur-xl'
                             }`}
                         >
-                          {cat.label}
+                          <div className="flex items-center gap-3 relative z-10">
+                            {activeNewsCategory === cat.id && (
+                              <motion.div
+                                layoutId="activeNewsBar"
+                                className="w-1 h-4 bg-blue-600 rounded-full"
+                              />
+                            )}
+                            {cat.label}
+                          </div>
                           {activeNewsCategory === cat.id && <ChevronRight className="w-4 h-4" />}
                         </button>
                       ))}
@@ -842,7 +861,7 @@ export default function App() {
                                   <span className="text-[25px] font-bold text-blue-600">{item.date}</span>
                                   <span className="text-4xl font-light text-blue-950">{item.day}</span>
                                 </div>
-                                <h4 className="text-2xl font-bold text-blue-950 mb-4 group-hover:text-blue-600 transition">{item.title}</h4>
+                                <h4 className="text-xl font-bold text-blue-950 mb-4 group-hover:text-blue-600 transition">{item.title}</h4>
                                 <p className="text-[20px] text-blue-800/60">{item.category}</p>
                               </div>
                               <div className="h-56 overflow-hidden">

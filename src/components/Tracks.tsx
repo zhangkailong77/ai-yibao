@@ -37,7 +37,7 @@ export default function Tracks() {
                 src={track.image}
                 alt={track.title}
                 referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-100"
               />
 
               {/* Gradient Overlay */}
@@ -50,10 +50,10 @@ export default function Tracks() {
 
               {/* Number indicator */}
               <div
-                className={`absolute top-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 font-mono text-2xl font-black transition-colors duration-500 z-10 drop-shadow-lg
+                className={`absolute top-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 font-mono text-3xl font-black transition-colors duration-500 z-10 drop-shadow-lg
                     ${isHovered ? 'text-blue-400' : 'text-white'}`}
               >
-                0{index + 1}
+                赛道 0{index + 1}
               </div>
 
               {/* Content Container */}
@@ -65,9 +65,9 @@ export default function Tracks() {
                       ${isHovered ? 'opacity-0 scale-90' : 'opacity-100 scale-100'}`}
                   style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg) translateX(50%)' }}
                 >
-                  <h3 className="text-white font-bold text-xl md:text-2xl tracking-[0.2em] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                  {/* <h3 className="text-white font-bold text-xl md:text-2xl tracking-[0.2em] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
                     {track.title}
-                  </h3>
+                  </h3> */}
                 </div>
 
                 {/* Horizontal text when expanded */}
@@ -75,10 +75,10 @@ export default function Tracks() {
                   className={`transition-all duration-700 w-full max-w-3xl
                     ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
                 >
-                  <h2 className="text-white font-black text-4xl md:text-5xl lg:text-6xl mb-6 tracking-tight uppercase italic whitespace-nowrap">
+                  <h2 className="text-white font-black text-4xl md:text-5xl lg:text-5xl mb-6 tracking-tight uppercase italic whitespace-nowrap">
                     {track.title}
                   </h2>
-                  <p className="text-neutral-300 text-base md:text-lg lg:text-xl line-clamp-3 w-full font-medium leading-relaxed">
+                  <p className="text-neutral-300 text-base md:text-lg lg:text-2xl line-clamp-3 w-full font-medium leading-relaxed">
                     {track.description}
                   </p>
 
