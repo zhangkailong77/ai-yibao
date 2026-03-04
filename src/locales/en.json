@@ -167,22 +167,83 @@
     "news": {
         "title": "Latest News",
         "subtitle": "LATEST NEWS",
+        "categories": {
+            "news": "Latest Updates",
+            "policy": "Policy Documents",
+            "interpretation": "Policy Analysis"
+        },
         "learnMore": "Learn More",
-        "news1": {
-            "title": "Warm-up: The National Medical Insurance AI Image Recognition Competition is about to kick off",
-            "category": "Event News"
-        },
-        "news2": {
-            "title": "Expert View: How to empower the transformation of medical insurance data elements via AI?",
-            "category": "Expert View"
-        },
-        "news3": {
-            "title": "Promotion Outlook: First stop in Beijing, analyzing medical imaging AI frontier technical standards",
-            "category": "Official Announcement"
-        },
-        "news4": {
-            "title": "The competition registration channel is officially open, million-level prize money is waiting for you",
-            "category": "Event News"
+        "noContent": "No content available",
+        "news_data": {
+            "news": [
+                {
+                    "date": "2026.03",
+                    "day": "15",
+                    "title": "Warm-up: National Medical Insurance AI Imaging Competition kicks off",
+                    "category": "Latest Updates",
+                    "img": "/news1.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "10",
+                    "title": "Expert Seminar: 40 top experts gathered in Nanning to refine rules",
+                    "category": "Latest Updates",
+                    "img": "/news2.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "05",
+                    "title": "Registration opens: Welcoming global developers to the peak",
+                    "category": "Latest Updates",
+                    "img": "/news3.png"
+                },
+                {
+                    "date": "2026.02",
+                    "day": "28",
+                    "title": "Promotion Outlook: First stop in Beijing, analyzing frontier standards",
+                    "category": "Latest Updates",
+                    "img": "/news4.png"
+                }
+            ],
+            "policy": [
+                {
+                    "date": "2026.03",
+                    "day": "12",
+                    "title": "Notice on 2026 National Medical Insurance Standardization Meeting",
+                    "category": "Policy Documents",
+                    "img": "/news2.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "01",
+                    "title": "NHSA: Release of Medical Imaging Data Security Specifications",
+                    "category": "Policy Documents",
+                    "img": "/news1.png"
+                },
+                {
+                    "date": "2026.02",
+                    "day": "20",
+                    "title": "2026 Competition Technical Standards & Specifications Manual",
+                    "category": "Policy Documents",
+                    "img": "/news4.png"
+                }
+            ],
+            "interpretation": [
+                {
+                    "date": "2026.03",
+                    "day": "18",
+                    "title": "Expert Analysis: Deep dive into the 5 core scoring dimensions",
+                    "category": "Policy Analysis",
+                    "img": "/news3.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "14",
+                    "title": "Policy Breakdown: Implementation paths for data element transformation",
+                    "category": "Policy Analysis",
+                    "img": "/news4.png"
+                }
+            ]
         }
     },
     "advisors": {

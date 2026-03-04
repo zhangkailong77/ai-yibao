@@ -1,5 +1,43 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'BeiBan';
+  src: url('/fonts/BeiBanChuanXiangSuChaoWanTi-2.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MaoKen';
+  src: url('/fonts/猫啃网故障黑.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Douyu';
+  src: url('/fonts/douyuFont-2.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 优化自定义字体渲染清晰度 */
+.custom-font-sharp {
+  font-family: 'MaoKen', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.font-douyu {
+  font-family: 'Douyu', sans-serif;
+}
+
 @layer utilities {
   .scrollbar-hide {
     /* IE and Edge */
@@ -7,10 +45,11 @@
     /* Firefox */
     scrollbar-width: none;
   }
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-  
+
   .animate-flow-wave {
     animation: flow-wave 4s linear infinite;
   }
@@ -20,6 +59,7 @@
   0% {
     stroke-dashoffset: 100;
   }
+
   100% {
     stroke-dashoffset: 0;
   }

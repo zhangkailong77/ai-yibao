@@ -20,7 +20,7 @@
         "badge": "全国医保影像AI识图大赛报名正式启动",
         "title1": "慧眼识图",
         "title2": "影领未来",
-        "subtitle": "Medical Imaging Intelligence",
+        "subtitle": "National Medical Insurance AI Image Recognition Competition",
         "description": "贯彻“人工智能+”行动，释放医保数据要素价值。聚焦真实世界临床场景，培育医保 AI 技术生态，助力健康中国建设。",
         "year": "2025年",
         "location": "中国 · 广西",
@@ -167,22 +167,83 @@
     "news": {
         "title": "赛事动态",
         "subtitle": "LATEST NEWS",
+        "categories": {
+            "news": "资讯动态",
+            "policy": "政策文件",
+            "interpretation": "政策解读"
+        },
         "learnMore": "了解更多",
-        "news1": {
-            "title": "赛事预热：全国医保影像AI识图大赛即将拉开帷幕",
-            "category": "赛事新闻"
-        },
-        "news2": {
-            "title": "专家观点：如何通过AI赋能医保数据要素转化？",
-            "category": "专家视点"
-        },
-        "news3": {
-            "title": "宣讲前瞻：首站北京，解析医学影像AI前沿技术标准",
-            "category": "官方公告"
-        },
-        "news4": {
-            "title": "大赛报名通道正式开启，百万奖金等你来战",
-            "category": "赛事新闻"
+        "noContent": "暂无相关内容",
+        "news_data": {
+            "news": [
+                {
+                    "date": "2026.03",
+                    "day": "15",
+                    "title": "赛事预热：全国医保影像AI识图大赛即将拉开帷幕",
+                    "category": "资讯动态",
+                    "img": "/news1.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "10",
+                    "title": "专家研讨会：40位顶尖专家齐聚南宁，完善评审规则",
+                    "category": "资讯动态",
+                    "img": "/news2.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "05",
+                    "title": "大赛报名正式开启，诚邀全球开发者共登巅峰",
+                    "category": "资讯动态",
+                    "img": "/news3.png"
+                },
+                {
+                    "date": "2026.02",
+                    "day": "28",
+                    "title": "宣讲前瞻：首站北京，解析医学影像AI前沿技术标准",
+                    "category": "资讯动态",
+                    "img": "/news4.png"
+                }
+            ],
+            "policy": [
+                {
+                    "date": "2026.03",
+                    "day": "12",
+                    "title": "关于举办2026年全国医疗保障标准化工作组年度会议的通知",
+                    "category": "政策文件",
+                    "img": "/news2.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "01",
+                    "title": "国家医保局：关于印发医学影像数据安全规范（试行版）的公告",
+                    "category": "政策文件",
+                    "img": "/news1.png"
+                },
+                {
+                    "date": "2026.02",
+                    "day": "20",
+                    "title": "2026年全国医保影像AI识图大赛技术标准与规范手册",
+                    "category": "政策文件",
+                    "img": "/news4.png"
+                }
+            ],
+            "interpretation": [
+                {
+                    "date": "2026.03",
+                    "day": "18",
+                    "title": "专家解读：深度剖析本次大赛评分细则中的五个核心维度",
+                    "category": "政策解读",
+                    "img": "/news3.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "14",
+                    "title": "政策拆解：医保数据要素化转化的实现路径与合规要点",
+                    "category": "政策解读",
+                    "img": "/news4.png"
+                }
+            ]
         }
     },
     "advisors": {

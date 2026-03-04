@@ -1,122 +1,100 @@
-import { motion } from 'motion/react';
-import { Scan, Activity, Brain, Stethoscope, Dna, Eye, HeartPulse, Microscope } from 'lucide-react';
+import React, { useState } from 'react';
+import { TRACKS_DATA } from '../constants';
+import TitleDecoration from './TitleDecoration';
 
 export default function Tracks() {
-  const tracks = [
-    {
-      id: 1,
-      name: '基于CT的肺癌检测',
-      description: '以胸部CT影像为数据基础，围绕明确的肺部疾病案例，开展影像异常识别与分析。',
-      icon: Scan,
-      color: 'text-blue-500',
-      bg: 'bg-blue-50',
-    },
-    {
-      id: 2,
-      name: '基于胸部X光的多种疾病智能检测',
-      description: '以胸部X光影像为数据基础，围绕胸部多种常见疾病案例，开展多目标影像异常的检测与分类。',
-      icon: Activity,
-      color: 'text-indigo-500',
-      bg: 'bg-indigo-50',
-    },
-    {
-      id: 3,
-      name: '基于CTA的颅内动脉瘤精准检测',
-      description: '以头颈部CTA影像为数据基础，围绕明确的颅内血管疾病案例，开展影像异常识别、定位及分析。',
-      icon: Brain,
-      color: 'text-purple-500',
-      bg: 'bg-purple-50',
-    },
-    {
-      id: 4,
-      name: '基于CT的肾癌智能检测',
-      description: '以腹部CT影像为数据基础，围绕明确的肾脏相关疾病案例，开展疾病相关影像异常的检测与定性分析。',
-      icon: Stethoscope,
-      color: 'text-teal-500',
-      bg: 'bg-teal-50',
-    },
-    {
-      id: 5,
-      name: '基于MRI的脑胶质瘤识别检测',
-      description: '以脑部MRI影像为数据基础，围绕明确的脑部肿瘤案例，开展结构性影像异常的识别、分割与分析。',
-      icon: Dna,
-      color: 'text-cyan-500',
-      bg: 'bg-cyan-50',
-    },
-    {
-      id: 6,
-      name: '基于乳腺钼靶的乳腺癌智能检测',
-      description: '以乳腺钼靶影像为数据基础，围绕明确的乳腺相关疾病案例，开展影像异常识别与分类。',
-      icon: Eye,
-      color: 'text-pink-500',
-      bg: 'bg-pink-50',
-    },
-    {
-      id: 7,
-      name: '基于MRI的前列腺病变智能检测',
-      description: '以前列腺MRI影像为数据基础，围绕明确的前列腺相关疾病案例，开展病变区域影像异常的识别与分析。',
-      icon: HeartPulse,
-      color: 'text-rose-500',
-      bg: 'bg-rose-50',
-    },
-    {
-      id: 8,
-      name: '基于超声的甲状腺癌智能检测',
-      description: '以甲状腺超声影像为数据基础，围绕明确的甲状腺相关疾病案例，开展影像特征异常的识别与诊断分析。',
-      icon: Microscope,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-50',
-    },
-  ];
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section id="tracks" className="relative py-24 bg-white overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl flex items-center justify-center gap-4"
-          >
-            <span className="h-1 w-8 bg-blue-600 rounded-full"></span>
-            赛道设置
-            <span className="h-1 w-8 bg-blue-600 rounded-full"></span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-4 text-lg text-slate-600 max-w-3xl mx-auto"
-          >
-            本届大赛共设置8个赛道，均基于真实世界临床诊断路径设计，旨在推动人工智能技术在医学影像领域的创新与应用。
-          </motion.p>
+    <section id="tracks" className="max-w-[1600px] mx-auto py-24 px-8 relative z-10 scroll-mt-24">
+      {/* 标题区域 - 匹配赛事亮点样式 */}
+      <div className="mb-16 text-center relative">
+        <div className="flex justify-center items-center gap-4 mb-4">
+          <TitleDecoration className="hidden md:block" />
+          <h2 className="font-serif text-4xl font-bold text-slate-900">赛道设置</h2>
+          <TitleDecoration flip className="hidden md:block" />
         </div>
+        <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">COMPETITION TRACKS</p>
+        <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {tracks.map((track, index) => (
-            <motion.div
+      <div className="flex w-full h-[60vh] min-h-[500px] max-h-[800px] overflow-hidden shadow-2xl bg-slate-900 rounded-3xl border border-slate-200">
+        {TRACKS_DATA.map((track, index) => {
+          const isHovered = hoveredIndex === index;
+
+          return (
+            <div
               key={track.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="group relative flex flex-col p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 hover:-translate-y-1"
+              className="relative group cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden border-r border-white/10 last:border-r-0"
+              style={{
+                flex: isHovered ? 8 : 1,
+              }}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseLeave={() => setHoveredIndex(null)}
             >
-              <div className={`mb-4 inline-flex p-3 rounded-xl ${track.bg} ${track.color} transition-transform group-hover:scale-110`}>
-                <track.icon className="w-6 h-6" />
+              {/* Background Image */}
+              <img
+                src={track.image}
+                alt={track.title}
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
+              />
+
+              {/* Gradient Overlay */}
+              <div
+                className={`absolute inset-0 transition-opacity duration-700
+                    ${isHovered
+                    ? 'bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100'
+                    : 'opacity-0'}`}
+              />
+
+              {/* Number indicator */}
+              <div
+                className={`absolute top-6 left-1/2 -translate-x-1/2 md:left-6 md:translate-x-0 font-mono text-2xl font-black transition-colors duration-500 z-10 drop-shadow-lg
+                    ${isHovered ? 'text-blue-400' : 'text-white'}`}
+              >
+                0{index + 1}
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight">
-                {track.name}
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed flex-grow">
-                {track.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+
+              {/* Content Container */}
+              <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12 z-20 pointer-events-none">
+
+                {/* Vertical text when collapsed */}
+                <div
+                  className={`absolute bottom-12 left-1/2 -translate-x-1/2 transition-all duration-500 whitespace-nowrap origin-bottom flex items-center gap-4
+                      ${isHovered ? 'opacity-0 scale-90' : 'opacity-100 scale-100'}`}
+                  style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg) translateX(50%)' }}
+                >
+                  <h3 className="text-white font-bold text-xl md:text-2xl tracking-[0.2em] uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                    {track.title}
+                  </h3>
+                </div>
+
+                {/* Horizontal text when expanded */}
+                <div
+                  className={`transition-all duration-700 w-full max-w-3xl
+                    ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}
+                >
+                  <h2 className="text-white font-black text-4xl md:text-5xl lg:text-6xl mb-6 tracking-tight uppercase italic whitespace-nowrap">
+                    {track.title}
+                  </h2>
+                  <p className="text-neutral-300 text-base md:text-lg lg:text-xl line-clamp-3 w-full font-medium leading-relaxed">
+                    {track.description}
+                  </p>
+
+                  <div
+                    className={`mt-10 transition-all duration-700 delay-100
+                      ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+                  >
+                    <button className="pointer-events-auto px-10 py-4 bg-blue-600 text-white font-black rounded-full text-sm md:text-base uppercase tracking-widest hover:bg-white hover:text-blue-600 hover:scale-105 transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(255,255,255,0.6)]">
+                      查看赛题详情
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
