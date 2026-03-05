@@ -61,7 +61,7 @@ export default function Tracks() {
                 <div className="absolute top-3 left-4 z-30 flex flex-col items-start pointer-events-none pr-4 max-w-[90%]">
                   <div className="flex flex-col items-start">
                     <span className="text-[#3599CC] font-black tracking-wider text-2xl md:text-3xl drop-shadow-md">
-                      赛道 {['一', '二', '三', '四', '五', '六', '七', '八'][index]}
+                      赛道{['一', '二', '三', '四', '五', '六', '七', '八'][index]}
                     </span>
                     <span className="mt-1 h-[2px] w-6 rounded-full bg-[#3599CC]"></span>
                   </div>
