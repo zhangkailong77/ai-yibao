@@ -1,0 +1,273 @@
+{
+    "nav": {
+        "index": "首页",
+        "home": "全国医保影像AI识图大赛",
+        "announcement": "赛事公告",
+        "highlights": "赛事亮点",
+        "tracks": "赛道设置",
+        "timeline": "执行节点",
+        "news": "赛事动态",
+        "advisors": "赛事顾问",
+        "awards": "奖项设置",
+        "organization": "组织机构",
+        "manual": "操作手册",
+        "login": "登录",
+        "registration": "报名系统",
+        "results": "赛果展示",
+        "guide": "报名指引",
+        "registerNow": "立即报名"
+    },
+    "hero": {
+        "badge": "全国医保影像AI识图大赛报名正式启动",
+        "title1": "慧眼识图",
+        "title2": "影领未来",
+        "subtitle": "Medical Imaging Intelligence",
+        "description": "贯彻“人工智能+”行动，释放医保数据要素价值。聚焦真实世界临床场景，培育医保 AI 技术生态，助力健康中国建设。",
+        "year": "2025年",
+        "location": "Trung Quốc · Quảng Tây",
+        "competitionTime": "2026.08 - 2026.10",
+        "btnRegister": "Đăng ký tham gia",
+        "btnDetails": "了解详情"
+    },
+    "announcement": {
+        "title": "赛事公告",
+        "subtitle": "COMPETITION ANNOUNCEMENT",
+        "corePoints": "核心要点预览",
+        "description": "了解大赛的参赛要求、核心原则与合规标准，开启您的AI识图之旅。",
+        "target": "参赛对象",
+        "targetDesc": "本次大赛以团队为主体申请参赛。团队成员可来自于国内外注册企业；国内外医疗机构、科研院所、事业单位等；国内外各类高校学生。鼓励国内与东盟国家在校学生联合组队参赛。",
+        "team": "团队要求",
+        "teamDesc": "同一团队成员可来自于不同机构，同一人只能参加一个团队，同一机构可授权多人参加多个团队，同一参赛团队仅可参加一个赛道，相关限制和要求将在竞赛公告中明确。",
+        "btnMore": "查看更多公告"
+    },
+    "highlights": {
+        "title": "赛事亮点",
+        "subtitle": "COMPETITION HIGHLIGHTS",
+        "card1Title": "战略高度引领",
+        "card1Desc": "深入实施“人工智能+”行动，写好医学影像先进技术成果在我区转化落地“大文章”。",
+        "card2Title": "场景导向鲜明",
+        "card2Desc": "建立全区统一的检查结果互认机制，推动形成国家标准的高质量医学影像数据集。",
+        "card3Title": "生态化培育赋能",
+        "card3Desc": "构建全链条产业生态，赋能健康广西与东盟合作，促进产、学、研、用深度融合。"
+    },
+    "tracks": {
+        "title": "赛道设置",
+        "subtitle": "COMPETITION TRACKS",
+        "explore": "悬停右侧探索专项赛道",
+        "viewTask": "查看赛题",
+        "track01": {
+            "title": "基于CT的肺癌检测",
+            "subtitle": "胸部CT",
+            "desc": "本赛道以胸部 CT 影像为数据基础，围绕某一明确的肺部相关疾病案例，开展疾病相关影像异常的识别与分析任务。"
+        },
+        "track02": {
+            "title": "基于胸部X光的多种疾病智能检测",
+            "subtitle": "胸部X光",
+            "desc": "本赛道以胸部 X 光影像为数据基础，围绕胸部多种常见疾病案例，开展多目标影像异常的检测与分类任务。"
+        },
+        "track03": {
+            "title": "基于CTA的颅内动脉瘤精准检测",
+            "subtitle": "头颈部CTA",
+            "desc": "本赛道以头颈部 CTA 影像为数据基础，围绕某一明确的颅内血管疾病案例，开展影像异常识别、定位及分析任务。"
+        },
+        "track04": {
+            "title": "基于CT的肾癌智能检测",
+            "subtitle": "腹部CT",
+            "desc": "本赛道以腹部 CT 影像为数据基础，围绕某一明确的肾脏相关疾病案例，开展疾病相关影像异常的检测与定性分析任务。"
+        },
+        "track05": {
+            "title": "基于MRI的脑胶质瘤识别检测",
+            "subtitle": "脑部MRI",
+            "desc": "本赛道以脑部 MRI 影像为数据基础，围绕某一明确的脑部肿瘤案例，开展结构性影像异常的识别、分割与分析任务。"
+        },
+        "track06": {
+            "title": "基于乳腺钼靶的乳腺癌智能检测",
+            "subtitle": "乳腺钼靶",
+            "desc": "本赛道以乳腺钼靶影像为数据基础，围绕某一明确的乳腺相关疾病案例，开展影像异常识别与分类任务。"
+        },
+        "track07": {
+            "title": "基于MRI的前列腺病变智能检测",
+            "subtitle": "前列腺MRI",
+            "desc": "本赛道以前列腺 MRI 影像为数据基础，围绕某一明确的前列腺相关疾病案例，开展病变区域影像异常的识别与分析任务。"
+        },
+        "track08": {
+            "title": "基于超声的甲状腺癌智能检测",
+            "subtitle": "甲状腺超声",
+            "desc": "本赛道以甲状腺超声影像为数据基础，围绕某一明确的甲状腺相关疾病案例，开展影像特征异常的识别与诊断分析任务。"
+        }
+    },
+    "timeline": {
+        "title": "执行节点",
+        "subtitle": "TIMELINE",
+        "node1": {
+            "date": "3月上旬",
+            "title": "专家研讨会",
+            "location": "广西 · 南宁",
+            "desc": "组委会组织3天专题研讨，40位跨领域专家参会，按8个赛道分组完善评审规则，形成科学、统一、可操作的标准体系。"
+        },
+        "node2": {
+            "date": "3月中下旬",
+            "title": "新闻发布会",
+            "location": "广西 · 南宁",
+            "desc": "由国家医疗保障局与广西壮族自治区人民政府联合主办，正式发布大赛主题、赛道设置、组织架构、数据安全机制及平台报名入口。"
+        },
+        "node3": {
+            "date": "4月上旬",
+            "title": "大赛宣讲会（北京站）",
+            "location": "北京",
+            "desc": "围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。"
+        },
+        "node4": {
+            "date": "4月下旬",
+            "title": "大赛宣讲会（上海站）",
+            "location": "上海",
+            "desc": "围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。"
+        },
+        "node5": {
+            "date": "5月上旬",
+            "title": "大赛宣讲会（深圳站）",
+            "location": "深圳",
+            "desc": "围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。"
+        },
+        "node6": {
+            "date": "5月下旬",
+            "title": "大赛宣讲会（成都站）",
+            "location": "成都",
+            "desc": "围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。"
+        },
+        "node7": {
+            "date": "6月上旬",
+            "title": "大赛宣讲会（马来西亚站）",
+            "location": "马来西亚 · 吉隆坡",
+            "desc": "围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。"
+        },
+        "node8": {
+            "date": "6月下旬",
+            "title": "大赛宣讲会（越南站）",
+            "location": "越南 · 河内",
+            "desc": "围绕“政策规则解读、参赛动员、专家答疑”三大模块开展线下+直播宣讲。"
+        },
+        "node9": {
+            "date": "8月1日－9月30日",
+            "title": "初赛",
+            "location": "线上评测 + 线下评审",
+            "desc": "采用“自动化评分+人工合规复审+专家评审+结果公示”机制，综合成绩=自动化评分60%+专家评分40%，每赛道公示合格队伍进入决赛（不超过5支）。"
+        },
+        "node10": {
+            "date": "10月中旬",
+            "title": "决赛",
+            "location": "广西 · 南宁",
+            "desc": "线下集中答辩，包含项目陈述、临床与工程演示、非技术场景说明及专家问答；由32名专家组成评审委员会，按“性能创新40%+临床价值40%+工程化20%”综合评定。"
+        },
+        "node11": {
+            "date": "决赛后2天",
+            "title": "颁奖仪式",
+            "location": "广西 · 南宁",
+            "desc": "作为大赛总结与成果发布活动，时长控制在120分钟内，聚焦成果展示、先进表彰与优秀技术转化应用。"
+        }
+    },
+    "news": {
+        "title": "赛事动态",
+        "subtitle": "LATEST NEWS",
+        "learnMore": "了解更多",
+        "news1": {
+            "title": "赛事预热：全国医保影像AI识图大赛即将拉开帷幕",
+            "category": "赛事新闻"
+        },
+        "news2": {
+            "title": "专家观点：如何通过AI赋能医保数据要素转化？",
+            "category": "专家视点"
+        },
+        "news3": {
+            "title": "宣讲前瞻：首站北京，解析医学影像AI前沿技术标准",
+            "category": "官方公告"
+        },
+        "news4": {
+            "title": "大赛报名通道正式开启，百万奖金等你来战",
+            "category": "赛事新闻"
+        }
+    },
+    "advisors": {
+        "title": "赛事顾问",
+        "subtitle": "EXPERT ADVISORS",
+        "learnMore": "了解更多",
+        "advisor1": "呼吸病学专家",
+        "advisor2": "感染病学专家",
+        "advisor3": "传染病学专家",
+        "advisor4": "生物安全专家",
+        "expert1": {
+            "name": "专家1",
+            "desc": "中国工程院院士，著名呼吸病学专家。在SARS和新冠肺炎疫情防控中作出杰出贡献。"
+        },
+        "expert2": {
+            "name": "专家2",
+            "desc": "国家传染病医学中心主任，复旦大学附属华山医院感染科主任。长期从事感染病与肝病专业的临床研究。"
+        },
+        "expert3": {
+            "name": "专家3",
+            "desc": "中国工程院院士，传染病诊治国家重点实验室主任。在人工肝及微生态学领域取得重大突破。"
+        },
+        "expert4": {
+            "name": "专家4",
+            "desc": "中国工程院院士，军事科学院军事医学研究院生物工程研究所所长。致力于高致病性病原微生物新型疫苗和治疗药物研究。"
+        },
+        "expert5": {
+            "name": "专家5",
+            "desc": "中国工程院副院长，中国医学科学院北京协和医学院院校长。"
+        },
+        "expert6": {
+            "name": "专家6",
+            "desc": "中国科学院院士，中国疾病预防控制中心原主任。"
+        }
+    },
+    "awards": {
+        "title": "奖项设置",
+        "subtitle": "AWARDS",
+        "compRank": "综合排名奖",
+        "compRankSub": "Comprehensive Ranking",
+        "compRankDesc": "综合排名奖用于表彰在决赛阶段整体表现最为突出的参赛团队。",
+        "champion": "冠军团队",
+        "runnerUp": "亚军团队",
+        "secondRunnerUp": "季军团队",
+        "championNote": "每个赛道产生1名冠军团队",
+        "runnerUpNote": "每个赛道产生1名亚军团队",
+        "secondRunnerUpNote": "每个赛道产生1名季军团队",
+        "individualRank": "单项奖",
+        "individualRankSub": "Individual Award",
+        "individualRankDesc": "用于表彰决赛阶段中在特定维度表现突出的参赛团队。",
+        "techInnovation": "最佳技术创新奖",
+        "clinicalValue": "最具临床价值奖",
+        "explainability": "最佳可解释性奖",
+        "localPotential": "基层应用潜力奖",
+        "aseanPotential": "最佳东盟应用潜力奖",
+        "directionalRank": "定向价值奖",
+        "directionalRankSub": "Directional Value",
+        "directionalRankDesc": "用于奖励成果体现国家需求导向价值的团队。",
+        "smartAudit": "医保智能审核应用",
+        "localDiagnosis": "基层影像辅助诊断",
+        "potentialAward": "潜力奖",
+        "demoAward": "示范奖",
+        "footerNotePrefix": "除以上奖项外，大赛还设置",
+        "footerNoteSuffix": "若干名。",
+        "standardAwards": "一等奖、二等奖、三等奖",
+        "winnerCount": "8名",
+        "singleWinnerCount": "1名"
+    },
+    "footer": {
+        "qqGroup": "交流群 (QQ)",
+        "track": "赛道",
+        "scanToJoin": "扫码加入群",
+        "emailLabel": "邮箱：",
+        "organizer": "主办单位",
+        "coOrganizer": "承办单位",
+        "quickLinks": "快捷链接",
+        "org1": "国家医疗保障局",
+        "org2": "广西壮族自治区人民政府",
+        "org3": "国家医疗保障局大数据中心",
+        "org4": "中国—东盟国家人工智能应用合作中心",
+        "org5": "广西壮族自治区医疗保障局",
+        "org6": "广西壮族自治区科技厅",
+        "org7": "广西壮族自治区卫生健康委员会",
+        "org8": "广西壮族自治区大数据发展局"
+    }
+}

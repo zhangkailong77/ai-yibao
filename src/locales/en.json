@@ -1,0 +1,334 @@
+{
+    "nav": {
+        "index": "home",
+        "home": "National Medical Insurance AI Image Recognition Competition",
+        "announcement": "Announcement",
+        "highlights": "Highlights",
+        "tracks": "Tracks",
+        "timeline": "Timeline",
+        "news": "News",
+        "advisors": "Advisors",
+        "awards": "Awards",
+        "organization": "Organizations",
+        "manual": "Manual",
+        "login": "Login",
+        "registration": "Registration",
+        "results": "Results",
+        "guide": "Guide",
+        "registerNow": "Register Now"
+    },
+    "hero": {
+        "badge": "Competition Registration Formally Started",
+        "title1": "Medical Imaging",
+        "title2": "Intelligence",
+        "subtitle": "Medical Imaging Intelligence",
+        "description": "Implement 'AI+' action, release value of medical insurance data. Focus on real-world clinical scenarios, cultivate AI ecosystem, help build Healthy China.",
+        "year": "2025",
+        "location": "Guangxi, China",
+        "competitionTime": "2026.08 - 2026.10",
+        "btnRegister": "Register Now",
+        "btnDetails": "Learn More"
+    },
+    "announcement": {
+        "title": "Competition Announcement",
+        "subtitle": "COMPETITION ANNOUNCEMENT",
+        "corePoints": "Core Points Preview",
+        "description": "Understand requirements, core principles and compliance standards, start your AI imaging journey.",
+        "target": "Target Audience",
+        "targetDesc": "The competition is open to teams. Members can be from registered companies, medical institutions, research institutes, etc. Students from universities are encouraged to participate, especially joint teams from China and ASEAN countries.",
+        "team": "Team Requirements",
+        "teamDesc": "A team can have members from different institutions. One person can only join one team. One institution can authorize multiple teams. One team can only participate in one track.",
+        "btnMore": "More Announcements"
+    },
+    "highlights": {
+        "title": "Competition Highlights",
+        "subtitle": "COMPETITION HIGHLIGHTS",
+        "card1Title": "Strategic Leadership",
+        "card1Desc": "Deeply implement 'AI+' action, promote transformation of advanced medical imaging technical achievements.",
+        "card2Title": "Scenario-oriented",
+        "card2Desc": "Establish unified mutual recognition mechanism for inspection results, form high-quality medical imaging datasets.",
+        "card3Title": "Ecosystem Cultivation",
+        "card3Desc": "Build full industrial ecosystem, empower cooperation between Guangxi and ASEAN, promote integration of industry, education and research."
+    },
+    "tracks": {
+        "title": "Competition Tracks",
+        "subtitle": "COMPETITION TRACKS",
+        "explore": "Hover right to explore specific tracks",
+        "viewTask": "View Task",
+        "track01": {
+            "title": "CT-based Lung Cancer Detection",
+            "subtitle": "Chest CT",
+            "desc": "Based on chest CT images, identify and analyze anomalies related to specific lung diseases."
+        },
+        "track02": {
+            "title": "AI Detection of Multiple Diseases via Chest X-ray",
+            "subtitle": "Chest X-ray",
+            "desc": "Based on chest X-ray images, perform multi-target detection and classification of common chest anomalies."
+        },
+        "track03": {
+            "title": "Precise Intracranial Aneurysm Detection via CTA",
+            "subtitle": "Head & Neck CTA",
+            "desc": "Based on head and neck CTA images, perform identification, localization and analysis of intracranial vascular anomalies."
+        },
+        "track04": {
+            "title": "CT-based Kidney Cancer AI Detection",
+            "subtitle": "Abdominal CT",
+            "desc": "Based on abdominal CT images, perform detection and qualitative analysis of kidney-related anomalies."
+        },
+        "track05": {
+            "title": "MRI-based Glioma Identification & Detection",
+            "subtitle": "Brain MRI",
+            "desc": "Based on brain MRI images, perform identification, segmentation and analysis of structural brain tumor anomalies."
+        },
+        "track06": {
+            "title": "AI Detection of Breast Cancer via Mammography",
+            "subtitle": "Mammography",
+            "desc": "Based on mammography images, perform identification and classification of breast-related anomalies."
+        },
+        "track07": {
+            "title": "MRI-based Prostate Lesion AI Detection",
+            "subtitle": "Prostate MRI",
+            "desc": "Based on prostate MRI images, perform identification and analysis of lesion area anomalies."
+        },
+        "track08": {
+            "title": "Ultrasound-based Thyroid Cancer AI Detection",
+            "subtitle": "Thyroid Ultrasound",
+            "desc": "Based on thyroid ultrasound images, perform identification and diagnostic analysis of abnormal features."
+        }
+    },
+    "timeline": {
+        "title": "Timeline",
+        "subtitle": "TIMELINE",
+        "node1": {
+            "date": "Early March",
+            "title": "Expert Seminar",
+            "location": "Nanning, Guangxi",
+            "desc": "A 3-day specialized seminar with 40 interdisciplinary experts to refine the evaluation rules across 8 tracks, forming a scientific and standardized system."
+        },
+        "node2": {
+            "date": "Mid-Late March",
+            "title": "Press Conference",
+            "location": "Nanning, Guangxi",
+            "desc": "Jointly hosted by NHSA and the Guangxi Government to officially release the theme, tracks, structure, and registration entries."
+        },
+        "node3": {
+            "date": "Early April",
+            "title": "Promotion (Beijing)",
+            "location": "Beijing",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node4": {
+            "date": "Late April",
+            "title": "Promotion (Shanghai)",
+            "location": "Shanghai",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node5": {
+            "date": "Early May",
+            "title": "Promotion (Shenzhen)",
+            "location": "Shenzhen",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node6": {
+            "date": "Late May",
+            "title": "Promotion (Chengdu)",
+            "location": "Chengdu",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node7": {
+            "date": "Early June",
+            "title": "Promotion (Malaysia)",
+            "location": "Kuala Lumpur, Malaysia",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node8": {
+            "date": "Late June",
+            "title": "Promotion (Vietnam)",
+            "location": "Hanoi, Vietnam",
+            "desc": "Offline and live-streamed sessions focusing on policy interpretation, mobilization, and expert Q&A."
+        },
+        "node9": {
+            "date": "Aug 1 - Sep 30",
+            "title": "Preliminary Stage",
+            "location": "Online + Offline Review",
+            "desc": "Mechanisms including automated scoring, compliance review, and expert evaluation to select top 5 teams per track for the final."
+        },
+        "node10": {
+            "date": "Mid-October",
+            "title": "Final Stage",
+            "location": "Nanning, Guangxi",
+            "desc": "Offline defense sessions evaluated on technical innovation (40%), clinical value (40%), and engineering feasibility (20%)."
+        },
+        "node11": {
+            "date": "2 Days After Final",
+            "title": "Award Ceremony",
+            "location": "Nanning, Guangxi",
+            "desc": "A summary and results release event focusing on achievements exhibition, commendation, and technology transformation."
+        }
+    },
+    "news": {
+        "title": "Latest News",
+        "subtitle": "LATEST NEWS",
+        "categories": {
+            "news": "Latest Updates",
+            "policy": "Policy Documents",
+            "interpretation": "Policy Analysis"
+        },
+        "learnMore": "Learn More",
+        "noContent": "No content available",
+        "news_data": {
+            "news": [
+                {
+                    "date": "2026.03",
+                    "day": "15",
+                    "title": "Warm-up: National Medical Insurance AI Imaging Competition kicks off",
+                    "category": "Latest Updates",
+                    "img": "/news1.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "10",
+                    "title": "Expert Seminar: 40 top experts gathered in Nanning to refine rules",
+                    "category": "Latest Updates",
+                    "img": "/news2.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "05",
+                    "title": "Registration opens: Welcoming global developers to the peak",
+                    "category": "Latest Updates",
+                    "img": "/news3.png"
+                },
+                {
+                    "date": "2026.02",
+                    "day": "28",
+                    "title": "Promotion Outlook: First stop in Beijing, analyzing frontier standards",
+                    "category": "Latest Updates",
+                    "img": "/news4.png"
+                }
+            ],
+            "policy": [
+                {
+                    "date": "2026.03",
+                    "day": "12",
+                    "title": "Notice on 2026 National Medical Insurance Standardization Meeting",
+                    "category": "Policy Documents",
+                    "img": "/news2.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "01",
+                    "title": "NHSA: Release of Medical Imaging Data Security Specifications",
+                    "category": "Policy Documents",
+                    "img": "/news1.png"
+                },
+                {
+                    "date": "2026.02",
+                    "day": "20",
+                    "title": "2026 Competition Technical Standards & Specifications Manual",
+                    "category": "Policy Documents",
+                    "img": "/news4.png"
+                }
+            ],
+            "interpretation": [
+                {
+                    "date": "2026.03",
+                    "day": "18",
+                    "title": "Expert Analysis: Deep dive into the 5 core scoring dimensions",
+                    "category": "Policy Analysis",
+                    "img": "/news3.png"
+                },
+                {
+                    "date": "2026.03",
+                    "day": "14",
+                    "title": "Policy Breakdown: Implementation paths for data element transformation",
+                    "category": "Policy Analysis",
+                    "img": "/news4.png"
+                }
+            ]
+        }
+    },
+    "advisors": {
+        "title": "Expert Advisors",
+        "subtitle": "EXPERT ADVISORS",
+        "learnMore": "Learn More",
+        "advisor1": "Respiratory Expert",
+        "advisor2": "Infectious Disease Expert",
+        "advisor3": "Infectious Disease Expert",
+        "advisor4": "Biosafety Expert",
+        "expert1": {
+            "name": "Expert 1",
+            "desc": "Academician of the Chinese Academy of Engineering, famous respiratory expert. Made outstanding contributions to SARS and COVID-19 prevention and control."
+        },
+        "expert2": {
+            "name": "Expert 2",
+            "desc": "Director of the National Center for Infectious Diseases, Director of the Department of Infectious Diseases at Huashan Hospital affiliated to Fudan University. Long-term engaged in clinical research of infectious diseases and liver diseases."
+        },
+        "expert3": {
+            "name": "Expert 3",
+            "desc": "Academician of the Chinese Academy of Engineering, Director of the National Key Laboratory for Diagnosis and Treatment of Infectious Diseases. Made major breakthroughs in the fields of artificial liver and microecology."
+        },
+        "expert4": {
+            "name": "Expert 4",
+            "desc": "Academician of the Chinese Academy of Engineering, Director of the Bioengineering Institute of the Military Academy of Medical Sciences. Dedicated to the research of new vaccines and therapeutic drugs for highly pathogenic pathogens."
+        },
+        "expert5": {
+            "name": "Expert 5",
+            "desc": "Vice President of the Chinese Academy of Engineering, President of the Peking Union Medical College."
+        },
+        "expert6": {
+            "name": "Expert 6",
+            "desc": "Academician of the Chinese Academy of Sciences, former Director of the Chinese Center for Disease Control and Prevention."
+        }
+    },
+    "awards": {
+        "title": "Awards",
+        "subtitle": "AWARDS",
+        "compRank": "Comprehensive Ranking",
+        "compRankSub": "Comprehensive Ranking",
+        "compRankDesc": "Awards for the most outstanding overall performance in the final stage.",
+        "champion": "Champion",
+        "runnerUp": "Runner-up",
+        "secondRunnerUp": "Second Runner-up",
+        "championNote": "1 champion per track",
+        "runnerUpNote": "1 runner-up per track",
+        "secondRunnerUpNote": "1 second runner-up per track",
+        "individualRank": "Individual Awards",
+        "individualRankSub": "Individual Award",
+        "individualRankDesc": "Awards for teams with outstanding performance in specific dimensions during the final stage.",
+        "techInnovation": "Best Technical Innovation Award",
+        "clinicalValue": "Most Clinical Value Award",
+        "explainability": "Best Explainability Award",
+        "localPotential": "Grassroots Application Potential Award",
+        "aseanPotential": "Best ASEAN Application Potential Award",
+        "directionalRank": "Directional Value Awards",
+        "directionalRankSub": "Directional Value",
+        "directionalRankDesc": "Awards for teams whose results reflect the national demand orientation.",
+        "smartAudit": "Smart Med-Insurance Audit Application",
+        "localDiagnosis": "Grassroots Imaging Auxiliary Diagnosis",
+        "potentialAward": "Potential Award",
+        "demoAward": "Demonstration Award",
+        "footerNotePrefix": "In addition to the above awards, the competition also features",
+        "footerNoteSuffix": "winners each for First, Second, and Third Prizes.",
+        "standardAwards": "First, Second, and Third Prizes",
+        "winnerCount": "8 winners",
+        "singleWinnerCount": "1 winner"
+    },
+    "footer": {
+        "qqGroup": "Exchange Group (QQ)",
+        "track": "Track",
+        "scanToJoin": "Scan to join group",
+        "emailLabel": "Email: ",
+        "organizer": "Organizers",
+        "coOrganizer": "Co-organizers",
+        "quickLinks": "Quick Links",
+        "org1": "National Healthcare Security Administration",
+        "org2": "People's Government of Guangxi Zhuang Autonomous Region",
+        "org3": "Big Data Center of NHSA",
+        "org4": "China-ASEAN AI Application Cooperation Center",
+        "org5": "Guangxi Zhuang Autonomous Region Healthcare Security Administration",
+        "org6": "Guangxi Department of Science and Technology",
+        "org7": "Guangxi Health Commission",
+        "org8": "Guangxi Big Data Development Bureau"
+    }
+}
