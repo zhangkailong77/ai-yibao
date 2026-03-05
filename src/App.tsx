@@ -1320,7 +1320,7 @@ export default function App() {
               {/* Footer */}
               <footer id="organization" className="bg-[#3599CC]/10 backdrop-blur-1xl border-t border-[#3599CC]/20 text-slate-800 py-0 relative overflow-hidden">
                 <img
-                  src="/footer2.png"
+                  src="/footer3.png"
                   alt="Footer Background"
                   className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none z-0"
                   referrerPolicy="no-referrer"
