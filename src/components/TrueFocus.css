@@ -2,7 +2,7 @@
     position: relative;
     display: flex;
     gap: 1em;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
     outline: none;

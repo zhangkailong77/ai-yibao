@@ -77,44 +77,18 @@ const ZhuangBrocadeBookmark = ({ className = "" }: { className?: string }) => (
 const TimelineNode = ({ node, index, activeIndex }: { node: any, index: number, activeIndex: number, key?: any }) => {
   const isActive = index === activeIndex;
   const isPeak = index % 2 === 0;
-  const [count, setCount] = useState(node.month);
-
-  useEffect(() => {
-    if (isActive) {
-      let start = 0;
-      const end = node.month;
-      const duration = 1000;
-      const startTime = performance.now();
-
-      const animate = (currentTime: number) => {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const ease = 1 - Math.pow(1 - progress, 4);
-        setCount(Math.floor(ease * end));
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          setCount(end);
-        }
-      };
-      requestAnimationFrame(animate);
-    } else {
-      setCount(node.month);
-    }
-  }, [isActive, node.month]);
 
   return (
     <div className={`w-[500px] shrink-0 flex flex-col items-center justify-center relative transition-transform duration-700 ${isPeak ? '-translate-y-[80px]' : 'translate-y-[80px]'}`}>
-      {/* Big Number Background */}
-      <div className={`absolute ${isPeak ? 'bottom-full mb-10' : 'top-full mt-10'} text-[150px] font-black transition-all duration-700 pointer-events-none ${isActive ? `text-[#3599CC]/10 scale-110 ${isPeak ? '-translate-y-4' : 'translate-y-4'}` : 'text-[#3599CC]/5 scale-100 translate-y-0'}`}>
-        {count.toString().padStart(2, '0')}
-      </div>
-
       {/* Content Card (Always visible) */}
       <div className={`absolute ${isPeak ? 'bottom-full mb-6' : 'top-full mt-6'} w-[450px] transition-all duration-700 ease-out z-20 ${isActive ? 'scale-105 opacity-100' : 'scale-100 opacity-60 hover:opacity-100'}`}>
         <div className={`bg-white/20 backdrop-blur-md border p-8 rounded-2xl shadow-[0_8px_32px_0_rgba(53,153,204,0.18)] relative overflow-hidden transition-colors duration-500 ${isActive ? 'border-white/60 bg-white/30' : 'border-white/30'}`}>
-          {/* Bookmark Decoration (Zhuang Brocade Style - Blue & White) */}
-          <ZhuangBrocadeBookmark className="absolute top-0 right-6 z-20" />
+          <img
+            src="/shuqian1.jpg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
 
           {/* Ripple background */}
           {isActive && (
@@ -201,7 +175,6 @@ export default function App() {
   const [showTopIsland, setShowTopIsland] = useState(true);
   const [isPointerNearTop, setIsPointerNearTop] = useState(false);
   const [showScrollSpyMenu, setShowScrollSpyMenu] = useState(false);
-  const [showAnnouncementSection, setShowAnnouncementSection] = useState(false);
   const [showAnnouncementModal, setShowAnnouncementModal] = useState(false);
   const [isAnnouncementOverflow, setIsAnnouncementOverflow] = useState(false);
   const announcementPreviewRef = useRef<HTMLDivElement>(null);
@@ -253,11 +226,10 @@ export default function App() {
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const sections = ['hero', 'announcement', 'highlights', 'tracks', 'timeline', 'news', 'advisors', 'awards', 'organization'];
+      const sections = ['hero', 'announcement', 'tracks', 'timeline', 'news', 'advisors', 'awards', 'organization'];
       const scrollPosition = currentScrollY + window.innerHeight / 3;
       setShowTopIsland(currentScrollY < 80 || isPointerNearTop);
       setShowScrollSpyMenu(currentScrollY > 180);
-      setShowAnnouncementSection(currentScrollY > 120);
 
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -296,7 +268,6 @@ export default function App() {
     { id: 'hero', label: t('nav.index') },
     { id: 'announcement', label: '大赛公告' },
     { id: 'news', label: t('nav.news') },
-    { id: 'highlights', label: t('nav.highlights') },
     { id: 'tracks', label: t('nav.tracks') },
     { id: 'timeline', label: t('nav.timeline') },
     { id: 'advisors', label: t('nav.advisors') },
@@ -395,6 +366,9 @@ export default function App() {
         const isSignoff = line === '全国医保影像AI识图大赛组委会';
 
         if (isMainHeading) {
+          if (!isModal) {
+            return null;
+          }
           return (
             <h3 key={`line-${idx}`} className={`${isModal ? 'text-2xl pt-2' : 'text-xl pt-1'} font-harmony-black text-slate-900`}>
               {line}
@@ -404,7 +378,7 @@ export default function App() {
 
         if (isSubHeading) {
           return (
-            <h4 key={`line-${idx}`} className={`${isModal ? 'text-[19px]' : 'text-[17px]'} font-semibold text-slate-800 pt-1`}>
+            <h4 key={`line-${idx}`} className={`${isModal ? 'text-[19px] text-slate-800' : 'text-[17px] text-white/95'} font-semibold pt-1`}>
               {line}
             </h4>
           );
@@ -421,7 +395,7 @@ export default function App() {
         return (
           <p
             key={`line-${idx}`}
-            className={`${isModal ? 'text-[17px]' : 'text-base'} text-slate-700 leading-relaxed ${isNumberLine ? 'pl-4' : ''}`}
+            className={`${isModal ? 'text-[17px] text-slate-700' : 'text-[25px] text-white/90 [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden'} leading-relaxed ${isNumberLine ? 'pl-4' : ''}`}
           >
             {line}
           </p>
@@ -693,7 +667,7 @@ export default function App() {
                 {/* Bottom blend: melt video into the page background */}
                 <div className="absolute inset-x-0 bottom-0 h-52 pointer-events-none bg-gradient-to-b from-transparent via-slate-50/40 to-slate-50"></div>
 
-                <div className="relative z-10 max-w-[1600px] mx-auto px-16 w-full pt-44 flex flex-col items-center text-center">
+                <div className="relative z-10 max-w-[1600px] mx-auto px-1 w-full pt-50 flex flex-col items-start text-left">
                   <h1 className={`text-white text-5xl mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu ${i18n.language === 'en' ? 'md:text-[68px]' : 'md:text-[88px]'
                     }`}>
                     {t('nav.home')}
@@ -727,9 +701,30 @@ export default function App() {
                   <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] mb-5 font-harmony-black">
                     {t('hero.competitionTime')}
                   </p>
-                  <p className="text-xl text-white/90 mb-12 max-w-2xl drop-shadow-md font-medium">
-                    {t('hero.description')}
-                  </p>
+                  <div id="announcement" className="w-full max-w-2xl mb-10 scroll-mt-24">
+                    <div className="rounded-3xl border border-white/30 bg-white/20 backdrop-blur-2xl shadow-[0_22px_60px_rgba(15,23,42,0.22)] p-6 md:p-8">
+                      <h3 className="font-harmony-black text-3xl md:text-4xl text-white drop-shadow-md">大事公告</h3>
+                      <div className="w-14 h-1.5 bg-[#3599CC] mt-4 mb-5 rounded-full"></div>
+
+                      <div className="relative">
+                        <div ref={announcementPreviewRef} className="max-h-[80px] overflow-hidden pr-1 md:pr-2">
+                          {renderAnnouncementBody()}
+                        </div>
+                      </div>
+
+                      <div className="mt-4">
+                        <button
+                          type="button"
+                          onClick={() => setShowAnnouncementModal(true)}
+                          className="inline-flex items-center gap-2 text-white/95 text-lg font-semibold hover:text-white transition-colors"
+                        >
+                          查看更多
+                          <ArrowRight className="w-5 h-5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="flex space-x-4 text-white">
                     <button
                       onClick={() => setShowAuthModal(true)}
@@ -739,44 +734,6 @@ export default function App() {
 
                       <span className="relative z-10">{t('nav.registerNow')}</span>
                     </button>
-                  </div>
-                </div>
-              </section>
-
-              {/* Announcements (Split) */}
-              <section id="announcement" className={`max-w-[1600px] mx-auto -mt-32 relative z-20 px-8 scroll-mt-24 transition-all duration-700 ${showAnnouncementSection ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'}`}>
-                <div className="absolute -top-8 -left-8 w-52 h-52 rounded-full bg-[#3599CC]/18 blur-3xl pointer-events-none"></div>
-                <div className="absolute -bottom-10 -right-10 w-56 h-56 rounded-full bg-cyan-300/20 blur-3xl pointer-events-none"></div>
-
-                <div className="relative flex flex-col md:flex-row rounded-3xl overflow-hidden border border-white/45 bg-white/18 backdrop-blur-2xl shadow-[0_22px_60px_rgba(15,23,42,0.22),inset_0_1px_0_rgba(255,255,255,0.45)]">
-                  <div className="w-full md:w-[34%] relative p-8 md:p-10 flex flex-col justify-center overflow-hidden bg-gradient-to-br from-[#3599CC]/28 via-[#3599CC]/14 to-white/10 border-r border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
-                    <div className="relative z-10">
-                      <h2 className="font-harmony-black text-4xl md:text-5xl text-slate-900 mb-4">大赛公告</h2>
-                      <div className="w-14 h-1.5 bg-[#3599CC] mb-5 rounded-full"></div>
-                      <p className="text-slate-700/95 leading-relaxed font-medium text-base md:text-lg">
-                        了解大赛的参赛要求、核心原则与合规标准，开启您的大赛之旅。
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="w-full md:w-[66%] p-6 md:p-8 bg-white/20 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
-                    <div className="relative">
-                      <div ref={announcementPreviewRef} className="max-h-[320px] overflow-hidden pr-1 md:pr-3">
-                        {renderAnnouncementBody()}
-                      </div>
-                      <div className="pointer-events-none absolute left-0 right-0 bottom-0 h-16 bg-gradient-to-t from-slate-50/95 to-transparent"></div>
-                    </div>
-
-                    <div className="mt-5 flex justify-center md:justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setShowAnnouncementModal(true)}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#3599CC] text-white text-base md:text-lg font-medium shadow-[0_10px_24px_rgba(53,153,204,0.32)] hover:bg-[#43A6D8] transition"
-                      >
-                        查看更多
-                        <ArrowRight className="w-5 h-5" />
-                      </button>
-                    </div>
                   </div>
                 </div>
               </section>
@@ -958,78 +915,6 @@ export default function App() {
                           <p className="text-lg font-medium tracking-widest">{t('news.noContent')}</p>
                         </div>
                       )}
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* Highlights */}
-              <section id="highlights" className="max-w-[1600px] mx-auto py-24 px-8 relative z-20 scroll-mt-24">
-                <div className="mb-16 text-center relative">
-                  <div className="flex justify-center items-center gap-4 mb-4">
-                    <TitleDecoration className="hidden md:block" />
-                    <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('highlights.title')}</h2>
-                    <TitleDecoration flip className="hidden md:block" />
-                  </div>
-                  <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('highlights.subtitle')}</p>
-                  <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {/* Card 1 */}
-                  <div className="group relative h-[300px] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    {/* Background Image Placeholder */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: 'url(/highlight1.png)' }}
-                    ></div>
-                    {/* Glassmorphism Overlay */}
-                    <div className="absolute inset-0 bg-slate-900/00 backdrop-blur-[0px] group-hover:bg-slate-900/50 transition-colors duration-500"></div>
-
-                    {/* Content */}
-                    <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                      <h3 className="text-3xl font-bold text-white mb-2 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{t('highlights.card1Title')}</h3>
-                      <div className="min-h-[60px] md:min-h-[72px]">
-                        <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">{t('highlights.card1Desc')}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card 2 */}
-                  <div className="group relative h-[300px] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    {/* Background Image Placeholder */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: 'url(/highlight2.png)' }}
-                    ></div>
-                    {/* Glassmorphism Overlay */}
-                    <div className="absolute inset-0 bg-slate-900/00 backdrop-blur-[0px] group-hover:bg-slate-900/50 transition-colors duration-500"></div>
-
-                    {/* Content */}
-                    <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                      <h3 className="text-3xl font-bold text-white mb-2 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{t('highlights.card2Title')}</h3>
-                      <div className="min-h-[60px] md:min-h-[72px]">
-                        <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">{t('highlights.card2Desc')}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card 3 */}
-                  <div className="group relative h-[300px] rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all duration-500">
-                    {/* Background Image Placeholder */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: 'url(/highlight3.png)' }}
-                    ></div>
-                    {/* Glassmorphism Overlay */}
-                    <div className="absolute inset-0 bg-slate-900/00 backdrop-blur-[0px] group-hover:bg-slate-900/50 transition-colors duration-500"></div>
-
-                    {/* Content */}
-                    <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                      <h3 className="text-3xl font-bold text-white mb-2 drop-shadow-md transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{t('highlights.card3Title')}</h3>
-                      <div className="min-h-[60px] md:min-h-[72px]">
-                        <p className="text-white/90 leading-relaxed font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-100">{t('highlights.card3Desc')}</p>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -1764,5 +1649,3 @@ export default function App() {
     </div>
   );
 }
-
-

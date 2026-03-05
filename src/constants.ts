@@ -18,7 +18,7 @@ export const TRACKS_DATA = [
         title: '基于CTA的颅内动脉瘤精准检测',
         subtitle: '头颈部CTA',
         description: '以头颈部CTA影像为数据基础，围绕明确的颅内血管疾病案例，开展影像异常识别、定位及分析。',
-        image: '/设计/基于CTA的颅内动脉瘤精准检测/3-3.jpg',
+        image: '/设计/基于CTA的颅内动脉瘤精准检测/3-3.png',
     },
     {
         id: '04',
@@ -32,7 +32,7 @@ export const TRACKS_DATA = [
         title: '基于MRI的脑胶质瘤识别检测',
         subtitle: '脑部MRI',
         description: '以脑部MRI影像为数据基础，围绕明确的脑部肿瘤案例，开展结构性影像异常的识别、分割与分析任务。',
-        image: '/设计/基于MRI的脑胶质瘤识别检测/5-3.png',
+        image: '/设计/基于MRI的脑胶质瘤识别检测/5-3.jpg',
     },
     {
         id: '06',

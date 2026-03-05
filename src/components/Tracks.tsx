@@ -3,6 +3,17 @@ import { useTranslation } from 'react-i18next';
 import { TRACKS_DATA } from '../constants';
 import TitleDecoration from './TitleDecoration';
 
+const HOVER_IMAGE_BY_TRACK_ID: Record<string, string> = {
+  '01': '/设计/基于CT的肺癌检测/1-2.png',
+  '02': '/设计/基于胸部X光的多种疾病智能检测/2-2.png',
+  '03': '/设计/基于CTA的颅内动脉瘤精准检测/3-2.png',
+  '04': '/设计/基于CT的肾癌智能检测/4-2.jpg',
+  '05': '/设计/基于MRI的脑胶质瘤识别检测/5-2.png',
+  '06': '/设计/基于乳腺钼靶的乳腺癌智能检测/6-2.png',
+  '07': '/设计/基于MRI的前列腺病变智能检测/7-2.png',
+  '08': '/设计/基于超声的甲状腺癌智能检测/8-2.png',
+};
+
 export default function Tracks() {
   const { t } = useTranslation();
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -34,6 +45,11 @@ export default function Tracks() {
           const isHovered = hoveredIndex === index;
           const hasActiveHover = hoveredIndex !== null;
           const showEnrolled = !hasActiveHover || isHovered;
+          const hoverImage = HOVER_IMAGE_BY_TRACK_ID[track.id];
+          const trackIndexTextClass = hasActiveHover
+            ? (isHovered ? 'text-xl md:text-2xl' : 'text-base md:text-lg')
+            : 'text-2xl md:text-3xl';
+          const showTrackSubtitle = !hasActiveHover;
 
           return (
             <div
@@ -54,18 +70,26 @@ export default function Tracks() {
                   src={track.image}
                   alt={track.title}
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+                  className={`absolute inset-0 w-full h-full object-cover object-center origin-center transition-all duration-700 ease-out ${isHovered ? 'scale-110 opacity-0' : 'scale-100 opacity-100'}`}
                 />
+                {hoverImage && (
+                  <img
+                    src={hoverImage}
+                    alt={`${track.title}-hover`}
+                    referrerPolicy="no-referrer"
+                    className={`absolute inset-0 w-full h-full object-cover object-center origin-center transition-all duration-700 ease-out ${isHovered ? 'scale-110 opacity-100' : 'scale-100 opacity-0'}`}
+                  />
+                )}
 
                 {/* Track index + Name + short blue underline */}
-                <div className="absolute top-3 left-4 z-30 flex flex-col items-start pointer-events-none pr-4 max-w-[90%]">
+                <div className="absolute top-3 left-4 z-30 flex flex-col items-start pointer-events-none pr-2 max-w-[95%]">
                   <div className="flex flex-col items-start">
-                    <span className="text-[#3599CC] font-black tracking-wider text-2xl md:text-3xl drop-shadow-md">
+                    <span className={`text-[#3599CC] font-black tracking-wider drop-shadow-md leading-none whitespace-nowrap ${trackIndexTextClass}`}>
                       赛道{['一', '二', '三', '四', '五', '六', '七', '八'][index]}
                     </span>
                     <span className="mt-1 h-[2px] w-6 rounded-full bg-[#3599CC]"></span>
                   </div>
-                  <h4 className={`mt-2 text-[#3599CC] font-bold text-sm md:text-[17px] leading-tight line-clamp-2 transition-all duration-500 ${isHovered ? 'opacity-0 -translate-y-2' : 'opacity-80 translate-y-0'}`}>
+                  <h4 className={`mt-2 text-[#3599CC] font-bold text-sm md:text-[17px] leading-tight line-clamp-2 transition-all duration-500 ${showTrackSubtitle ? 'opacity-80 translate-y-0' : 'opacity-0 -translate-y-2'}`}>
                     {track.title}
                   </h4>
                 </div>
