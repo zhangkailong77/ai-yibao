@@ -1322,7 +1322,9 @@ export default function App() {
                 <img
                   src="/footer3.png"
                   alt="Footer Background"
-                  className="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none z-0"
+                  /* 修改重点如下： */
+                  className="absolute bottom-0 left-0 w-full h-[60%] object-cover object-bottom opacity-10 pointer-events-none z-0"
+                  /* ---------------- */
                   referrerPolicy="no-referrer"
                 />
                 <div className="max-w-[1600px] mx-auto px-16 relative z-10">
