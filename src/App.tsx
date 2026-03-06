@@ -610,7 +610,7 @@ export default function App() {
             >
               {/* Floating Right Scroll Spy Menu */}
               <div
-                className={`fixed right-4 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 bg-white/60 backdrop-blur-lg border border-white/30 p-6 rounded-2xl shadow-2xl transition-all duration-500 ${showScrollSpyMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
+                className={`fixed right-4 top-[40%] -translate-y-1/2 z-50 hidden lg:flex flex-col gap-6 bg-white/60 backdrop-blur-lg border border-white/30 p-6 rounded-2xl shadow-2xl transition-all duration-500 ${showScrollSpyMenu ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8 pointer-events-none'
                   }`}
               >
                 {homeNavItems.map((item) => (
