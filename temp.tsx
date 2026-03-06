@@ -148,8 +148,8 @@ const VerticalTimelineNode = ({ node, index, isCurrent }: { node: any; index: nu
                     </div>
 
                     <div className={`backdrop-blur-md border p-8 rounded-2xl transition-all duration-500 relative overflow-hidden ${isCurrent
-                            ? 'bg-white/80 border-blue-400/50 shadow-[0_20px_50px_rgba(59,130,246,0.2)] ring-2 ring-blue-500/20'
-                            : 'bg-white/60 border-white/60 shadow-xl hover:shadow-2xl hover:bg-white/80'
+                        ? 'bg-white/80 border-blue-400/50 shadow-[0_20px_50px_rgba(59,130,246,0.2)] ring-2 ring-blue-500/20'
+                        : 'bg-white/60 border-white/60 shadow-xl hover:shadow-2xl hover:bg-white/80'
                         }`}>
                         {/* Current Status Badge */}
                         {isCurrent && (
@@ -245,8 +245,8 @@ const TimelineNode = ({ node, index, activeIndex }: { node: any; index: number; 
                 </div>
 
                 <div className={`backdrop-blur-md border p-8 rounded-2xl transition-all duration-500 relative overflow-hidden ${isCurrent
-                        ? 'bg-white/80 border-blue-400/50 shadow-[0_20px_50px_rgba(59,130,246,0.2)] ring-2 ring-blue-500/20'
-                        : 'bg-white/60 border-white/60 shadow-xl hover:shadow-2xl hover:bg-white/80'
+                    ? 'bg-white/80 border-blue-400/50 shadow-[0_20px_50px_rgba(59,130,246,0.2)] ring-2 ring-blue-500/20'
+                    : 'bg-white/60 border-white/60 shadow-xl hover:shadow-2xl hover:bg-white/80'
                     }`}>
                     {/* Current Status Badge */}
                     {isCurrent && (
@@ -418,7 +418,7 @@ export default function App() {
         { id: 'announcement', label: '赛事公告' },
         { id: 'highlights', label: '赛事亮点' },
         { id: 'tracks', label: '赛道设置' },
-        { id: 'timeline', label: '执行节点' },
+        { id: 'timeline', label: '赛程安排' },
         { id: 'news', label: '赛事动态' },
         { id: 'advisors', label: '赛事顾问' },
         { id: 'awards', label: '奖项设置' },
@@ -777,8 +777,8 @@ export default function App() {
                                                 <div
                                                     key={`preview-${track.id}`}
                                                     className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${hoveredTrack === track.id
-                                                            ? 'translate-x-0 opacity-100'
-                                                            : 'translate-x-full opacity-0'
+                                                        ? 'translate-x-0 opacity-100'
+                                                        : 'translate-x-full opacity-0'
                                                         }`}
                                                 >
                                                     <img
@@ -872,7 +872,7 @@ export default function App() {
                                     <div className="absolute top-12 left-0 w-full text-center z-10">
                                         <div className="flex justify-center items-center gap-4 mb-4">
                                             <TitleDecoration className="hidden md:block" />
-                                            <h2 className="font-serif text-4xl font-bold text-slate-900">执行节点</h2>
+                                            <h2 className="font-serif text-4xl font-bold text-slate-900">赛程安排</h2>
                                             <TitleDecoration flip className="hidden md:block" />
                                         </div>
                                         <p className="text-blue-600/80 font-medium tracking-widest uppercase text-sm">TIMELINE</p>
@@ -1265,7 +1265,7 @@ export default function App() {
                                                 </h4>
                                                 <ul className="space-y-3 text-slate-700 text-sm font-medium">
                                                     <li><button onClick={() => scrollToSection('announcement')} className="hover:text-blue-600 transition cursor-pointer">赛事公告</button></li>
-                                                    <li><button onClick={() => scrollToSection('timeline')} className="hover:text-blue-600 transition cursor-pointer">执行节点</button></li>
+                                                    <li><button onClick={() => scrollToSection('timeline')} className="hover:text-blue-600 transition cursor-pointer">赛程安排</button></li>
                                                     <li><button onClick={() => scrollToSection('tracks')} className="hover:text-blue-600 transition cursor-pointer">赛道设置</button></li>
                                                     <li><a href="#" className="hover:text-blue-600 transition">赛事报名</a></li>
                                                 </ul>

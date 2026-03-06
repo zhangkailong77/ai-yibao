@@ -1,7 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TRACKS_DATA } from '../constants';
-import TitleDecoration from './TitleDecoration';
 
 const HOVER_IMAGE_BY_TRACK_ID: Record<string, string> = {
   '01': '/设计/基于CT的肺癌检测/1-2.png',
@@ -32,9 +31,7 @@ export default function Tracks() {
     <section id="tracks" className="max-w-[1600px] mx-auto py-24 px-8 relative z-10 scroll-mt-24">
       <div className="mb-16 text-center relative">
         <div className="flex justify-center items-center gap-4 mb-4">
-          <TitleDecoration className="hidden md:block" />
           <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('tracks.title')}</h2>
-          <TitleDecoration flip className="hidden md:block" />
         </div>
         <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('tracks.subtitle')}</p>
         <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>

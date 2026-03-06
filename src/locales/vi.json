@@ -5,7 +5,7 @@
         "announcement": "赛事公告",
         "highlights": "赛事亮点",
         "tracks": "赛道设置",
-        "timeline": "执行节点",
+        "timeline": "赛程安排",
         "news": "赛事动态",
         "advisors": "赛事顾问",
         "awards": "奖项设置",
@@ -97,7 +97,7 @@
         }
     },
     "timeline": {
-        "title": "执行节点",
+        "title": "赛程安排",
         "subtitle": "TIMELINE",
         "node1": {
             "date": "3月上旬",

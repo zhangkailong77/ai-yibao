@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import TrueFocus from './components/TrueFocus';
 import ShinyText from './components/ShinyText';
 import AuthModal from './components/AuthModal';
-import TitleDecoration from './components/TitleDecoration';
 import Tracks from './components/Tracks';
 import {
   Globe,
@@ -635,7 +634,6 @@ export default function App() {
 
               {/* Hero */}
               <section id="hero" className="relative h-screen flex items-center overflow-hidden">
-                {/* 1. 鑳屾櫙瑙嗛 (璇峰湪姝ゅ鏇挎崲涓烘偍鑷繁鐨勮棰?URL) */}
                 <video
                   autoPlay
                   loop
@@ -643,20 +641,17 @@ export default function App() {
                   playsInline
                   className="absolute inset-0 w-full h-full object-cover"
                 >
-                  <source src="/home6.mp4" type="video/mp4" />
+                  <source src="/home-bg-video2.mp4" type="video/mp4" />
                 </video>
                 {/* <img
                   src="/home.png"
                   alt="Home"
                   className="absolute inset-0 w-full h-full object-cover"
                 /> */}
-                {/* 鍩虹鏆楄壊閬僵锛屼繚璇佹枃瀛楀彲璇绘€?*/}
                 <div className="absolute inset-0 bg-blue-950/20"></div>
 
-                {/* 2. 鍗婇€忔槑鐧借壊灞?+ 妯＄硦婊ら暅 (鍏ㄥ睆瑕嗙洊) */}
                 <div className="absolute inset-0 bg-white/10 backdrop-blur-[5px]"></div>
 
-                {/* 3. 鍐呴槾褰卞眰 */}
                 <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
@@ -780,6 +775,9 @@ export default function App() {
 
                       <div className="px-8 py-8 md:px-10 md:py-10 overflow-y-auto max-h-[calc(88vh-96px)]">
                         {renderAnnouncementBody(true)}
+                        <p className="mt-1 text-right text-lg font-harmony-black text-slate-700 pr-27">
+                          2026.03
+                        </p>
                       </div>
                     </motion.div>
                   </motion.div>
@@ -791,9 +789,23 @@ export default function App() {
                 {/* Center Title */}
                 <div className="mb-16 text-center relative">
                   <div className="flex justify-center items-center gap-4 mb-4">
-                    <TitleDecoration className="hidden md:block" />
-                    <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('news.title')}</h2>
-                    <TitleDecoration flip className="hidden md:block" />
+                    <div className="relative w-[260px] md:w-[220px]">
+                      <img
+                        src="/bg3.png"
+                        alt=""
+                        aria-hidden="true"
+                        className="block w-full h-auto"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          background:
+                            'linear-gradient(to right, rgba(248,250,252,0.85) 0%, rgba(248,250,252,0) 18%, rgba(248,250,252,0) 82%, rgba(248,250,252,0.85) 100%)'
+                        }}
+                      />
+                      <span className="sr-only">{t('news.title')}</span>
+                    </div>
                   </div>
                   <div className="flex items-center justify-center relative max-w-4xl mx-auto">
                     <div className="w-12 h-1.5 bg-[#3599CC] rounded-full"></div>
@@ -936,9 +948,7 @@ export default function App() {
                   {/* Title */}
                   <div className="absolute top-12 left-0 w-full text-center z-10">
                     <div className="flex justify-center items-center gap-4 mb-4">
-                      <TitleDecoration className="hidden md:block" />
                       <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('timeline.title')}</h2>
-                      <TitleDecoration flip className="hidden md:block" />
                     </div>
                     <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('timeline.subtitle')}</p>
                     <div className="w-12 h-1.5 bg-[#3599CC] mt-6 rounded-full mx-auto"></div>
@@ -987,12 +997,12 @@ export default function App() {
                     <div className="w-[15vw] shrink-0"></div>
 
                     {[
-                      { date: '3月上旬', month: 3, title: '专家研讨会', location: '广西·南宁', desc: '组织专家分组研讨，完善大赛赛道评审规则与标准体系。' },
-                      { date: '3月中下旬', month: 3, title: '新闻发布会', location: '广西·南宁', desc: '正式发布大赛主题、赛道设置、组织架构及报名入口。' },
-                      { date: '7月31日', month: 7, title: '报名截止', location: '大赛官网', desc: '截止提交参赛报名信息，逾期系统将不再受理新团队注册。' },
-                      { date: '8月1日-9月30日', month: 8, title: '初赛', location: '线上评测 + 线下评审', desc: '自动化评分与专家评审结合，各赛道优选前5名进入决赛。' },
-                      { date: '10月中旬', month: 10, title: '决赛', location: '广西·南宁', desc: '线下集中答辩与演示，多维度综合评估临床价值与创新性。' },
-                      { date: '决赛后7天', month: 11, title: '颁奖仪式', location: '广西·南宁', desc: '展示大赛成果，表彰先进团队，推动优秀技术转化应用。' }
+                      { date: '2月底', month: 2, title: '新闻发布会', location: '', desc: '' },
+                      { date: '2月底', month: 2, title: '赛事报名', location: '', desc: '' },
+                      { date: '6月中旬', month: 6, title: '报名截止', location: '', desc: '' },
+                      { date: '7月到8月', month: 7, title: '初赛', location: '', desc: '' },
+                      { date: '10月中旬', month: 10, title: '决赛', location: '', desc: '' },
+                      { date: '10月中下旬', month: 10, title: '颁奖仪式', location: '', desc: '' }
                     ].map((node, i) => (
                       <TimelineNode key={i} node={node} index={i} activeIndex={activeTimelineIndex} />
                     ))}
@@ -1097,9 +1107,7 @@ export default function App() {
                   {/* Header */}
                   <div className="mb-16 text-center relative">
                     <div className="flex justify-center items-center gap-4 mb-4">
-                      <TitleDecoration className="hidden md:block" />
                       <h2 className="font-harmony-black text-4xl font-bold text-slate-900 mb-4">{t('awards.title')}</h2>
-                      <TitleDecoration flip className="hidden md:block" />
                     </div>
                     <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('awards.subtitle')}</p>
                     <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
