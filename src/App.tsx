@@ -695,13 +695,15 @@ export default function App() {
                       fontFamily="'HarmonyOS Sans SC Black', 'HarmonyOS Sans SC', sans-serif"
                     />
                   </div>
-                  <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] mb-2 font-harmony-black">
-                    {t('hero.location')}
-                  </p>
-                  <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] mb-5 font-harmony-black">
-                    {t('hero.competitionTime')}
-                  </p>
-                  <div id="announcement" className="w-full max-w-2xl mb-10 scroll-mt-24">
+                  <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] font-harmony-black">
+                      {t('hero.location')}
+                    </p>
+                    <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] font-harmony-black">
+                      {t('hero.competitionTime')}
+                    </p>
+                  </div>
+                  <div id="announcement" className="w-full max-w-lg mb-10 scroll-mt-24">
                     <div className="rounded-3xl border border-white/30 bg-white/20 backdrop-blur-2xl shadow-[0_22px_60px_rgba(15,23,42,0.22)] p-6 md:p-8">
                       <h3 className="font-harmony-black text-3xl md:text-4xl text-white drop-shadow-md">大事公告</h3>
                       <div className="w-14 h-1.5 bg-[#3599CC] mt-4 mb-5 rounded-full"></div>
@@ -727,12 +729,16 @@ export default function App() {
 
                   <div className="flex space-x-4 text-white">
                     <button
+                      type="button"
                       onClick={() => setShowAuthModal(true)}
-                      className="px-16 py-4 text-white text-2xl md:text-[28px] font-douyu tracking-[0.2em] rounded-full shadow-lg bg-[#3599CC] hover:bg-[#43A6D8] hover:shadow-[#3599CC]/50 transition-all duration-300 transform hover:-translate-y-1 cursor-pointer relative overflow-hidden group brightness-115"
+                      className="register-cta-button font-douyu"
                     >
-                      <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300"></div>
-
-                      <span className="relative z-10">{t('nav.registerNow')}</span>
+                      <span>{t('nav.registerNow')}</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 43" aria-hidden="true">
+                        <polygon points="39.58,4.46 44.11,0 66,21.5 44.11,43 39.58,38.54 56.94,21.5" />
+                        <polygon points="19.79,4.46 24.32,0 46.21,21.5 24.32,43 19.79,38.54 37.15,21.5" />
+                        <polygon points="0,4.46 4.53,0 26.42,21.5 4.53,43 0,38.54 17.36,21.5" />
+                      </svg>
                     </button>
                   </div>
                 </div>

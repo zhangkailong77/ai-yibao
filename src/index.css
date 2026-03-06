@@ -52,6 +52,98 @@
   font-weight: 900;
 }
 
+.register-cta-button {
+  --register-main-size: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);
+  --register-color-text: #ffffff;
+  --register-color-background: rgb(53 153 204 / 0.9);
+  --register-color-background-hover: rgb(67 166 216 / 0.95);
+  --register-color-outline: rgb(53 153 204 / 0.28);
+  --register-color-shadow: rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  border: none;
+  border-radius: calc(var(--register-main-size) * 100);
+  padding: 0.63em 0 0.63em 0.66em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-size: var(--register-main-size);
+  line-height: 1;
+  color: var(--register-color-text);
+  background: var(--register-color-background);
+  box-shadow: 0 0 0.2em 0 var(--register-color-background);
+  transition: 1s;
+}
+
+.register-cta-button:active {
+  transform: scale(0.95);
+}
+
+.register-cta-button:hover {
+  outline: 0.1em solid transparent;
+  outline-offset: 0.2em;
+  box-shadow: 0 0 1em 0 var(--register-color-background);
+  animation: register-ripple 1s linear infinite, register-colorize 1s infinite;
+  transition: 0.5s;
+}
+
+.register-cta-button span {
+  margin-right: 0.3em;
+  transition: 0.5s;
+}
+
+.register-cta-button:hover span {
+  text-shadow: 5px 5px 5px var(--register-color-shadow);
+}
+
+.register-cta-button:active span {
+  text-shadow: none;
+}
+
+.register-cta-button svg {
+  height: 0.8em;
+  fill: var(--register-color-text);
+  margin-right: -0.16em;
+  position: relative;
+  transition: 0.5s;
+}
+
+.register-cta-button:hover svg {
+  margin-right: 0.66em;
+  transition: 0.5s;
+  filter: drop-shadow(5px 5px 2.5px var(--register-color-shadow));
+}
+
+.register-cta-button:active svg {
+  filter: none;
+}
+
+.register-cta-button svg polygon:nth-child(1) {
+  transition: 0.4s;
+  transform: translateX(-60%);
+}
+
+.register-cta-button svg polygon:nth-child(2) {
+  transition: 0.5s;
+  transform: translateX(-30%);
+}
+
+.register-cta-button:hover svg polygon:nth-child(1) {
+  transform: translateX(0%);
+  animation: register-opacity 1s infinite 0.6s;
+}
+
+.register-cta-button:hover svg polygon:nth-child(2) {
+  transform: translateX(0%);
+  animation: register-opacity 1s infinite 0.4s;
+}
+
+.register-cta-button:hover svg polygon:nth-child(3) {
+  animation: register-opacity 1s infinite 0.2s;
+}
+
 h4 {
   font-family: 'HarmonyOS Sans SC', 'HarmonyOS Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: 900;
@@ -106,6 +198,7 @@ h4 {
     animation: track-orb 5.2s ease-in-out infinite;
     will-change: transform, opacity;
   }
+
 }
 
 @keyframes flow-wave {
@@ -218,6 +311,51 @@ h4 {
   100% {
     transform: translateY(0) scale(0.92);
     opacity: 0.35;
+  }
+}
+
+@keyframes register-opacity {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes register-colorize {
+  0% {
+    background: var(--register-color-background);
+  }
+
+  50% {
+    background: var(--register-color-background-hover);
+  }
+
+  100% {
+    background: var(--register-color-background);
+  }
+}
+
+@keyframes register-ripple {
+  0% {
+    outline: 0em solid transparent;
+    outline-offset: -0.1em;
+  }
+
+  50% {
+    outline: 0.2em solid var(--register-color-outline);
+    outline-offset: 0.2em;
+  }
+
+  100% {
+    outline: 0.4em solid transparent;
+    outline-offset: 0.4em;
   }
 }
 
@@ -335,6 +473,7 @@ h4 {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
