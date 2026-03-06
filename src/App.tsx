@@ -789,7 +789,7 @@ export default function App() {
                 {/* Center Title */}
                 <div className="mb-16 text-center relative">
                   <div className="flex justify-center items-center gap-4 mb-4">
-                    <div className="relative w-[260px] md:w-[220px]">
+                    <div className="relative w-[260px] md:w-[250px]">
                       <img
                         src="/bg3.png"
                         alt=""
