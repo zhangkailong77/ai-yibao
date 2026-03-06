@@ -84,7 +84,7 @@ const TimelineNode = ({ node, index, activeIndex }: { node: any, index: number, 
       <div className={`absolute ${isPeak ? 'bottom-full mb-6' : 'top-full mt-6'} w-[450px] transition-all duration-700 ease-out z-20 ${isActive ? 'scale-105 opacity-100' : 'scale-100 opacity-60 hover:opacity-100'}`}>
         <div className={`bg-white/20 backdrop-blur-md border p-8 rounded-2xl shadow-[0_8px_32px_0_rgba(53,153,204,0.18)] relative overflow-hidden transition-colors duration-500 ${isActive ? 'border-white/60 bg-white/30' : 'border-white/30'}`}>
           <img
-            src="/shuqian1.jpg"
+            src="/shuqian1.png"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover"
@@ -395,7 +395,7 @@ export default function App() {
         return (
           <p
             key={`line-${idx}`}
-            className={`${isModal ? 'text-[17px] text-slate-700' : 'text-[25px] text-white/90 [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden'} leading-relaxed ${isNumberLine ? 'pl-4' : ''}`}
+            className={`${isModal ? 'text-[17px] text-slate-700' : 'text-[20px] text-white/90 [display:-webkit-box] [-webkit-line-clamp:2] [-webkit-box-orient:vertical] overflow-hidden'} leading-relaxed ${isNumberLine ? 'pl-4' : ''}`}
           >
             {line}
           </p>
@@ -668,20 +668,19 @@ export default function App() {
                 <div className="absolute inset-x-0 bottom-0 h-52 pointer-events-none bg-gradient-to-b from-transparent via-slate-50/40 to-slate-50"></div>
 
                 <div className="relative z-10 max-w-[1600px] mx-auto px-1 w-full pt-50 flex flex-col items-start text-left">
-                  <h1 className={`text-white text-5xl mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu ${i18n.language === 'en' ? 'md:text-[68px]' : 'md:text-[88px]'
+                  <h1 className={`text-white text-5xl mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu ${i18n.language === 'en' ? 'md:text-[68px]' : 'md:text-[78px]'
                     }`}>
                     {t('nav.home')}
                   </h1>
 
                   <div className="mb-30">
                     {i18n.language !== 'en' && (
-                      <p className="text-2xl md:text-3xl text-white mb-3 tracking-widest uppercase drop-shadow-md font-harmony-black">
+                      <p className="text-2xl md:text-1xl text-white mb-3 tracking-widest uppercase drop-shadow-md font-harmony-black">
                         {t('hero.subtitle')}
                       </p>
                     )}
 
-                    {/* 涓嬪垝绾?*/}
-                    <div className="w-305 h-0.5 bg-white/40 rounded-full"></div>
+                    <div className="w-205 h-0.5 bg-white/40 rounded-full"></div>
                   </div>
                   <div className="mb-4">
                     <TrueFocus
@@ -699,13 +698,15 @@ export default function App() {
                     <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] font-harmony-black">
                       {t('hero.location')}
                     </p>
+                  </div>
+                  <div className="mb-5 flex flex-wrap items-center gap-x-6 gap-y-2">
                     <p className="text-white/90 text-lg md:text-2xl tracking-[0.2em] font-harmony-black">
                       {t('hero.competitionTime')}
                     </p>
                   </div>
                   <div id="announcement" className="w-full max-w-lg mb-10 scroll-mt-24">
                     <div className="rounded-3xl border border-white/30 bg-white/20 backdrop-blur-2xl shadow-[0_22px_60px_rgba(15,23,42,0.22)] p-6 md:p-8">
-                      <h3 className="font-harmony-black text-3xl md:text-4xl text-white drop-shadow-md">大事公告</h3>
+                      <h3 className="font-harmony-black text-2xl md:text-2xl text-white drop-shadow-md">大事公告</h3>
                       <div className="w-14 h-1.5 bg-[#3599CC] mt-4 mb-5 rounded-full"></div>
 
                       <div className="relative">
