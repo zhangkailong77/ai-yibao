@@ -662,15 +662,15 @@ export default function App() {
                 {/* Bottom blend: melt video into the page background */}
                 <div className="absolute inset-x-0 bottom-0 h-52 pointer-events-none bg-gradient-to-b from-transparent via-slate-50/40 to-slate-50"></div>
 
-                <div className="relative z-10 max-w-[1600px] mx-auto px-1 w-full pt-50 flex flex-col items-start text-left">
-                  <h1 className={`text-white text-5xl mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu ${i18n.language === 'en' ? 'md:text-[68px]' : 'md:text-[78px]'
+                <div className="relative z-10 max-w-[1600px] mx-auto px-1 w-full pt-10 flex flex-col items-start text-left">
+                  <h1 className={`text-white text-5xl mb-0 leading-[1.1] tracking-tight drop-shadow-lg font-douyu ${i18n.language === 'en' ? 'md:text-[68px]' : 'md:text-[68px]'
                     }`}>
                     {t('nav.home')}
                   </h1>
 
-                  <div className="mb-30">
+                  <div className="mb-20">
                     {i18n.language !== 'en' && (
-                      <p className="text-2xl md:text-1xl text-white mb-3 tracking-widest uppercase drop-shadow-md font-harmony-black">
+                      <p className="text-2xl md:text-[20px] text-white mb-3 tracking-widest uppercase drop-shadow-md font-harmony-black">
                         {t('hero.subtitle')}
                       </p>
                     )}
@@ -699,18 +699,18 @@ export default function App() {
                       {t('hero.competitionTime')}
                     </p>
                   </div>
-                  <div id="announcement" className="w-full max-w-lg mb-10 scroll-mt-24">
-                    <div className="rounded-3xl border border-white/30 bg-white/20 backdrop-blur-2xl shadow-[0_22px_60px_rgba(15,23,42,0.22)] p-6 md:p-8">
+                  <div id="announcement" className="w-full max-w-[420px] mb-10 scroll-mt-24">
+                    <div className="rounded-3xl border border-white/30 bg-white/20 backdrop-blur-2xl shadow-[0_22px_60px_rgba(15,23,42,0.22)] p-2 md:p-4">
                       <h3 className="font-harmony-black text-2xl md:text-2xl text-white drop-shadow-md">大事公告</h3>
-                      <div className="w-14 h-1.5 bg-[#3599CC] mt-4 mb-5 rounded-full"></div>
+                      <div className="w-12 h-1.5 bg-[#3599CC] mt-3 mb-4 rounded-full"></div>
 
                       <div className="relative">
-                        <div ref={announcementPreviewRef} className="max-h-[80px] overflow-hidden pr-1 md:pr-2">
+                        <div ref={announcementPreviewRef} className="max-h-[80px] overflow-hidden pr-0.5 md:pr-1">
                           {renderAnnouncementBody()}
                         </div>
                       </div>
 
-                      <div className="mt-4">
+                      <div className="mt-1">
                         <button
                           type="button"
                           onClick={() => setShowAnnouncementModal(true)}
@@ -788,28 +788,14 @@ export default function App() {
               <section id="news" className="max-w-[1600px] mx-auto py-24 px-8 relative z-20 scroll-mt-24">
                 {/* Center Title */}
                 <div className="mb-16 text-center relative">
-                  <div className="flex justify-center items-center gap-4 mb-4">
-                    <div className="relative w-[260px] md:w-[250px]">
-                      <img
-                        src="/bg3.png"
-                        alt=""
-                        aria-hidden="true"
-                        className="block w-full h-auto"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 pointer-events-none"
-                        style={{
-                          background:
-                            'linear-gradient(to right, rgba(248,250,252,0.85) 0%, rgba(248,250,252,0) 18%, rgba(248,250,252,0) 82%, rgba(248,250,252,0.85) 100%)'
-                        }}
-                      />
-                      <span className="sr-only">{t('news.title')}</span>
+                  <div className="flex justify-center items-center gap-4 mb-2">
+                    <ZhuangBrocadeBookmark className="h-14 w-10 flex-shrink-0" />
+                    <div className="text-left">
+                      <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('news.title')}</h2>
+                      <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('news.subtitle')}</p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-center relative max-w-4xl mx-auto">
-                    <div className="w-12 h-1.5 bg-[#3599CC] rounded-full"></div>
-                  </div>
+                  <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
@@ -947,11 +933,14 @@ export default function App() {
                 <div className="sticky top-24 h-[calc(100vh-6rem)] flex flex-col items-center justify-center overflow-hidden">
                   {/* Title */}
                   <div className="absolute top-12 left-0 w-full text-center z-10">
-                    <div className="flex justify-center items-center gap-4 mb-4">
-                      <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('timeline.title')}</h2>
+                    <div className="flex justify-center items-center gap-4 mb-2">
+                      <ZhuangBrocadeBookmark className="h-14 w-10 flex-shrink-0" />
+                      <div className="text-left">
+                        <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('timeline.title')}</h2>
+                        <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('timeline.subtitle')}</p>
+                      </div>
                     </div>
-                    <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('timeline.subtitle')}</p>
-                    <div className="w-12 h-1.5 bg-[#3599CC] mt-6 rounded-full mx-auto"></div>
+                    <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
                   </div>
 
                   {/* Moving Track */}
@@ -1106,10 +1095,13 @@ export default function App() {
                 <div className="max-w-[1600px] mx-auto px-8 relative z-10">
                   {/* Header */}
                   <div className="mb-16 text-center relative">
-                    <div className="flex justify-center items-center gap-4 mb-4">
-                      <h2 className="font-harmony-black text-4xl font-bold text-slate-900 mb-4">{t('awards.title')}</h2>
+                    <div className="flex justify-center items-center gap-4 mb-2">
+                      <ZhuangBrocadeBookmark className="h-14 w-10 flex-shrink-0" />
+                      <div className="text-left">
+                        <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('awards.title')}</h2>
+                        <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('awards.subtitle')}</p>
+                      </div>
                     </div>
-                    <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('awards.subtitle')}</p>
                     <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
                   </div>
 

@@ -2,6 +2,29 @@
 import { useTranslation } from 'react-i18next';
 import { TRACKS_DATA } from '../constants';
 
+const ZhuangBrocadeBookmark = ({ className = '' }: { className?: string }) => (
+  <div
+    className={`w-12 h-16 shadow-lg transition-all duration-300 origin-top group-hover:h-18 ${className}`}
+    style={{
+      backgroundColor: '#3599CC',
+      backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%233599CC'/%3E%3Cpath d='M20 0 L40 20 L20 40 L0 20 Z' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M20 4 L36 20 L20 36 L4 20 Z' fill='none' stroke='%233599CC' stroke-width='2' opacity='0.45'/%3E%3Cpath d='M20 8 L32 20 L20 32 L8 20 Z' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M20 12 L24 20 L20 28 L16 20 Z' fill='%23ffffff' opacity='0.7'/%3E%3Cpath d='M12 20 L20 24 L28 20 L20 16 Z' fill='%23ffffff' opacity='0.7'/%3E%3Ccircle cx='20' cy='20' r='2' fill='%233599CC'/%3E%3C/svg%3E")`,
+      backgroundSize: '24px 24px',
+      backgroundPosition: 'center top',
+      backgroundRepeat: 'repeat',
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%)'
+    }}
+  >
+    <div
+      className="absolute inset-0 border-x-2 border-white/30 mix-blend-overlay"
+      style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%)' }}
+    ></div>
+    <div
+      className="absolute bottom-0 left-0 w-full h-4 bg-gradient-to-t from-black/40 to-transparent"
+      style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 50% 85%, 0% 100%)' }}
+    ></div>
+  </div>
+);
+
 const HOVER_IMAGE_BY_TRACK_ID: Record<string, string> = {
   '01': '/设计/基于CT的肺癌检测/1-2.png',
   '02': '/设计/基于胸部X光的多种疾病智能检测/2-2.png',
@@ -30,10 +53,13 @@ export default function Tracks() {
   return (
     <section id="tracks" className="max-w-[1600px] mx-auto py-24 px-8 relative z-10 scroll-mt-24">
       <div className="mb-16 text-center relative">
-        <div className="flex justify-center items-center gap-4 mb-4">
-          <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('tracks.title')}</h2>
+        <div className="flex justify-center items-center gap-4 mb-2">
+          <ZhuangBrocadeBookmark className="h-14 w-10 flex-shrink-0" />
+          <div className="text-left">
+            <h2 className="font-harmony-black text-4xl font-bold text-slate-900">{t('tracks.title')}</h2>
+            <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('tracks.subtitle')}</p>
+          </div>
         </div>
-        <p className="text-[#3599CC] font-medium tracking-widest uppercase text-sm">{t('tracks.subtitle')}</p>
         <div className="w-12 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mt-6 rounded-full mx-auto"></div>
       </div>
 
